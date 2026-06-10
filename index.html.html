@@ -1,0 +1,2642 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MeisterWissen.ai – Die KI-gestützte Knowledge-Management-Plattform für das deutsche Handwerk. Wissen digital sichern, teilen und nutzen.">
+  <title>meisterwissen.ai – das wissen der meister. digital.</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1a1a1a;
+      --accent: #c47a2b;
+      --accent-light: #e09540;
+      --accent-dark: #a36220;
+      --white: #ffffff;
+      --gray-50: #fafafa;
+      --gray-100: #f4f4f4;
+      --gray-200: #e8e8e8;
+      --gray-400: #999999;
+      --gray-600: #555555;
+      --gray-800: #2a2a2a;
+      --success: #2d8a4e;
+      --error: #c0392b;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.16);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 20px;
+      --transition: 0.25s ease;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font);
+      color: var(--primary);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--font); }
+    ul { list-style: none; }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+    h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
+    p { color: var(--gray-600); line-height: 1.65; }
+    /* Brand name always lowercase */
+    .nav-brand, .hero-brand-name, .footer-brand-name { text-transform: lowercase; }
+
+    /* ===== LOGO SVG ===== */
+    .logo-svg { display: block; flex-shrink: 0; }
+    .logo-svg-nav { height: 44px; width: auto; }
+    .logo-svg-hero { width: 150px; height: 150px; margin: 0 auto; }
+    .logo-svg-footer { height: 36px; width: auto; }
+    .logo-svg-modal { height: 26px; width: auto; }
+    .nav-brand { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .nav-brand-ai { color: var(--accent); }
+
+    /* ===== ÜBER UNS ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+    @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-visual { display: flex; flex-direction: column; align-items: center; gap: 36px; }
+    .about-logo-wrap {
+      width: min(320px, 78vw); aspect-ratio: 1;
+      background: linear-gradient(135deg, #fff 60%, #fdf0e0);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg); padding: 30px;
+    }
+    .about-stats { display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+    .about-stat { text-align: center; }
+    .about-stat strong { display: block; font-size: 2rem; font-weight: 800; color: var(--primary); }
+    .about-stat em { color: var(--accent); font-style: normal; }
+    .about-stat span { font-size: 0.8rem; color: var(--gray-400); }
+    .about-content h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem); line-height: 1.3;
+      letter-spacing: -0.01em; max-width: 16ch; margin-bottom: 24px;
+    }
+    .about-content > p { max-width: 54ch; }
+    .about-lead { font-size: 1.15rem; line-height: 1.7; font-weight: 500; margin-bottom: 18px; color: var(--gray-800); }
+    .about-content p:not(.about-lead) { font-size: 1rem; line-height: 1.75; color: var(--gray-600); margin-bottom: 20px; }
+    .about-founder {
+      display: flex; align-items: center; gap: 16px;
+      padding: 18px 22px; border-radius: var(--radius);
+      background: var(--gray-50); border: 1px solid var(--gray-200);
+      margin: 24px 0;
+    }
+    .founder-avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--primary); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1rem; flex-shrink: 0;
+    }
+    .founder-info strong { display: block; font-size: 1rem; }
+    .founder-info span { font-size: 0.9rem; color: var(--gray-400); }
+    .about-quote {
+      border-left: 3px solid var(--accent);
+      padding: 14px 20px; background: rgba(196,122,43,0.06);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 1rem; line-height: 1.7; color: var(--gray-600);
+      font-style: italic; margin-bottom: 28px;
+    }
+    .about-values { display: flex; flex-direction: column; gap: 16px; }
+    .about-value { display: flex; gap: 14px; align-items: flex-start; }
+    .about-value-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .about-value strong { display: block; font-size: 1rem; font-weight: 700; margin-bottom: 3px; }
+    .about-value p { font-size: 0.95rem; line-height: 1.6; margin: 0; }
+
+    /* ===== UTILITIES ===== */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 84px 0; }
+    @media (max-width: 700px) { .section { padding: 60px 0; } }
+    .section--gray { background: var(--gray-50); }
+    .section--dark { background: var(--primary); color: var(--white); }
+    .section--dark p { color: var(--gray-400); }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title { margin-bottom: 14px; }
+    .section-sub { font-size: 1.075rem; line-height: 1.6; max-width: 560px; margin-bottom: 48px; color: var(--gray-600); }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: var(--radius-sm);
+      font-size: 0.95rem; font-weight: 600;
+      border: 2px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--white); border-color: var(--accent);
+    }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(196,122,43,0.35); }
+    .btn-outline {
+      background: transparent; color: var(--primary); border-color: var(--gray-200);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-outline-white {
+      background: transparent; color: var(--white); border-color: rgba(255,255,255,0.4);
+    }
+    .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+    .btn-ghost { background: transparent; color: var(--gray-600); border-color: transparent; padding: 14px 20px; }
+    .btn-ghost:hover { color: var(--primary); background: var(--gray-100); }
+    .btn-lg { padding: 18px 36px; font-size: 1.05rem; border-radius: var(--radius); }
+    .btn-sm { padding: 10px 20px; font-size: 0.875rem; }
+    .btn-full { width: 100%; }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gray-200);
+      transition: box-shadow var(--transition);
+    }
+    #navbar.scrolled { box-shadow: var(--shadow-md); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      font-size: 0.9rem; font-weight: 500; color: var(--gray-600);
+      transition: all var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); background: var(--gray-100); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-burger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; padding: 8px; cursor: pointer;
+    }
+    .nav-burger span { display: block; width: 22px; height: 2px; background: var(--primary); border-radius: 2px; transition: all var(--transition); }
+    .nav-mobile {
+      display: none; position: absolute; top: 70px; left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--gray-200);
+      padding: 16px 24px 24px; flex-direction: column; gap: 4px;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      padding: 12px 16px; border-radius: var(--radius-sm);
+      font-weight: 500; color: var(--gray-600);
+      transition: all var(--transition);
+    }
+    .nav-mobile a:hover { color: var(--primary); background: var(--gray-100); }
+    .nav-mobile .nav-mobile-actions { display: flex; gap: 10px; margin-top: 12px; }
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions { display: none; }
+      .nav-burger { display: flex; }
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      padding: 160px 0 100px;
+      background: linear-gradient(160deg, #ffffff 0%, #fef9f3 60%, #fdf0e0 100%);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(196,122,43,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(196,122,43,0.1); color: var(--accent);
+      padding: 6px 16px; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.05em;
+      margin-bottom: 24px;
+    }
+    .hero-badge::before { content: '★'; }
+    .hero-title { margin-bottom: 20px; }
+    .hero-title em { color: var(--accent); font-style: normal; }
+    .hero-sub { font-size: 1.15rem; line-height: 1.7; margin-bottom: 36px; max-width: 500px; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+    .hero-stat {}
+    .hero-stat strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+    .hero-stat span { font-size: 0.8rem; color: var(--gray-400); }
+    .hero-visual {
+      display: flex; justify-content: center; align-items: center;
+      position: relative;
+    }
+    .hero-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 32px; box-shadow: var(--shadow-lg);
+      width: 100%; max-width: 400px;
+      border: 1px solid var(--gray-200);
+    }
+    .hero-card-logo { margin-bottom: 24px; display: flex; justify-content: center; }
+    .hero-card-logo svg { width: 120px; height: 120px; }
+    .hero-card h3 { text-align: center; margin-bottom: 8px; }
+    .hero-card p { text-align: center; font-size: 0.9rem; margin-bottom: 24px; }
+    .hero-card-features { display: flex; flex-direction: column; gap: 12px; }
+    .hero-card-feature {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; background: var(--gray-50); border-radius: var(--radius-sm);
+      font-size: 0.9rem; font-weight: 500;
+    }
+    .hero-card-feature .icon { font-size: 1.2rem; }
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-cta { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { margin-top: 40px; }
+    }
+
+    /* ===== TRUST BAR ===== */
+    #trust {
+      background: var(--primary); padding: 24px 0;
+    }
+    .trust-inner {
+      display: flex; align-items: center; justify-content: center; gap: 48px;
+      flex-wrap: wrap;
+    }
+    .trust-item { color: rgba(255,255,255,0.5); font-size: 0.85rem; font-weight: 500; }
+
+    /* ===== FEATURES ===== */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px; margin-top: 8px;
+    }
+    .feature-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 32px;
+      transition: all var(--transition);
+    }
+    .feature-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); border-color: var(--accent); }
+    .feature-icon {
+      width: 56px; height: 56px; border-radius: var(--radius-sm);
+      background: rgba(196,122,43,0.1); display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+    }
+    .feature-card h3 { margin-bottom: 12px; }
+    .feature-card p { font-size: 0.95rem; line-height: 1.65; }
+    /* clickable use-case cards */
+    .usecase-card { display: flex; flex-direction: column; text-decoration: none; color: inherit; }
+    .usecase-card p { flex: 1; }
+    .usecase-link {
+      margin-top: 18px; font-weight: 700; font-size: 0.9rem; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 4px; transition: gap var(--transition);
+    }
+    .usecase-card:hover .usecase-link { gap: 10px; }
+
+    /* ===== CHAT-OVERLAY (integrierte Chatbots) ===== */
+    .mwc-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(26,26,26,.55); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 24px; }
+    .mwc-overlay.open { display: flex; }
+    .mwc-window { background: var(--white); width: 100%; max-width: 740px; height: 86vh; max-height: 860px; border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; overflow: hidden; }
+    .mwc-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--gray-200); flex-shrink: 0; }
+    .mwc-emoji { width: 42px; height: 42px; border-radius: var(--radius-sm); background: rgba(196,122,43,.12); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
+    .mwc-meta { flex: 1; min-width: 0; }
+    .mwc-meta h3 { font-size: 1.02rem; font-weight: 800; letter-spacing: -.01em; }
+    .mwc-meta p { font-size: .78rem; color: var(--gray-400); line-height: 1.3; }
+    .mwc-icon-btn { width: 38px; height: 38px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200); background: var(--white); color: var(--gray-600); font-size: 1rem; flex-shrink: 0; }
+    .mwc-icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .mwc-settings { display: none; padding: 16px 18px; background: var(--gray-50); border-bottom: 1px solid var(--gray-200); flex-shrink: 0; max-height: 42vh; overflow-y: auto; }
+    .mwc-settings.open { display: block; }
+    .mwc-settings label { font-size: .78rem; font-weight: 700; color: var(--gray-600); display: block; margin-bottom: 6px; }
+    .mwc-settings input[type=password] { width: 100%; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); padding: 9px 12px; font-size: .85rem; font-family: var(--font); }
+    .mwc-settings input:focus { outline: none; border-color: var(--accent); }
+    .mwc-row { display: flex; gap: 8px; }
+    .mwc-mini { padding: 9px 14px; border-radius: var(--radius-sm); border: none; background: var(--primary); color: var(--white); font-weight: 600; font-size: .8rem; flex-shrink: 0; }
+    .mwc-mini:hover { background: #000; } .mwc-mini.ok { background: var(--accent); }
+    .mwc-hint { font-size: .73rem; color: var(--gray-400); margin: 8px 0 0; line-height: 1.5; }
+    .mwc-hint a { color: var(--accent); }
+    .mwc-drop { margin-top: 14px; border: 2px dashed var(--gray-200); border-radius: var(--radius); padding: 18px; text-align: center; color: var(--gray-400); font-size: .84rem; cursor: pointer; }
+    .mwc-drop:hover, .mwc-drop.over { border-color: var(--accent); color: var(--accent); background: rgba(196,122,43,.04); }
+    .mwc-status { font-size: .77rem; color: var(--gray-600); margin-top: 8px; min-height: 1em; }
+    .mwc-docs { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mwc-doc { display: flex; align-items: center; gap: 8px; font-size: .8rem; background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius-sm); padding: 7px 10px; }
+    .mwc-doc .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mwc-doc .x { cursor: pointer; color: var(--gray-400); font-weight: 700; } .mwc-doc .x:hover { color: #c0392b; }
+    .mwc-msgs { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .mwc-msg { display: flex; gap: 10px; max-width: 100%; }
+    .mwc-av { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; }
+    .mwc-msg.user .mwc-av { background: var(--primary); color: var(--white); }
+    .mwc-msg.bot .mwc-av { background: rgba(196,122,43,.15); color: var(--accent); }
+    .mwc-bub { padding: 11px 15px; border-radius: var(--radius); font-size: .95rem; line-height: 1.6; white-space: pre-wrap; word-wrap: break-word; }
+    .mwc-msg.user { flex-direction: row-reverse; }
+    .mwc-msg.user .mwc-bub { background: var(--primary); color: var(--white); border-top-right-radius: 4px; }
+    .mwc-msg.bot .mwc-bub { background: var(--gray-50); border: 1px solid var(--gray-200); border-top-left-radius: 4px; }
+    .mwc-msg.bot .mwc-bub.err { border-color: #e0b4b0; background: #fdf3f2; color: #9a3b32; }
+    .mwc-speak-btn { background: none; border: none; cursor: pointer; font-size: .85rem; padding: 2px 4px; opacity: .45; float: right; margin-left: 8px; line-height: 1; }
+    .mwc-speak-btn:hover { opacity: 1; }
+    .mwc-speak-btn.speaking { opacity: 1; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+    .mwc-welcome { text-align: center; color: var(--gray-600); margin: 24px auto; max-width: 460px; }
+    .mwc-welcome h4 { font-size: 1.15rem; margin-bottom: 6px; color: var(--primary); }
+    .mwc-welcome p { font-size: .9rem; margin-bottom: 16px; }
+    .mwc-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .mwc-chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--gray-200); background: var(--white); font-size: .82rem; color: var(--gray-600); cursor: pointer; }
+    .mwc-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .mwc-type { display: inline-flex; gap: 4px; }
+    .mwc-type span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .5; animation: mwcblink 1.2s infinite; }
+    .mwc-type span:nth-child(2){animation-delay:.2s} .mwc-type span:nth-child(3){animation-delay:.4s}
+    @keyframes mwcblink { 0%,100%{opacity:.3} 50%{opacity:1} }
+    .mwc-composer { flex-shrink: 0; padding: 14px 18px; border-top: 1px solid var(--gray-200); }
+    .mwc-composer-row { display: flex; gap: 10px; align-items: flex-end; }
+    .mwc-composer textarea { flex: 1; resize: none; border: 2px solid var(--gray-200); border-radius: var(--radius); padding: 11px 13px; font-family: var(--font); font-size: .95rem; max-height: 140px; line-height: 1.5; }
+    .mwc-composer textarea:focus { outline: none; border-color: var(--accent); }
+    .mwc-send { width: 46px; height: 46px; border-radius: var(--radius); border: none; background: var(--accent); color: var(--white); font-size: 1.15rem; flex-shrink: 0; }
+    .mwc-send:hover { background: var(--accent-dark); } .mwc-send:disabled { opacity: .4; cursor: not-allowed; }
+    .mwc-mic { width: 46px; height: 46px; border-radius: var(--radius); border: 2px solid var(--gray-200); background: var(--white); color: var(--gray-600); font-size: 1.1rem; flex-shrink: 0; cursor: pointer; }
+    .mwc-mic:hover { border-color: var(--accent); color: var(--accent); }
+    .mwc-mic.rec { background: #e5484d; border-color: #e5484d; color: #fff; animation: mwcMicPulse 1.2s infinite; }
+    @keyframes mwcMicPulse { 0%,100%{ box-shadow:0 0 0 0 rgba(229,72,77,.5);} 50%{ box-shadow:0 0 0 9px rgba(229,72,77,0);} }
+    .mwc-roles { border:1px solid var(--gray-200); border-radius: var(--radius-sm); padding:10px 12px; margin-bottom:10px; }
+    .mwc-roles-label { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--gray-400); margin-bottom:8px; }
+    .mwc-roles-btns { display:flex; gap:6px; flex-wrap:wrap; }
+    .mwc-role { padding:6px 10px; border:1px solid var(--gray-200); background:var(--white); border-radius:999px; font-size:.8rem; color:var(--gray-600); cursor:pointer; }
+    .mwc-role.sel { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .mwc-roles-rights { margin-top:8px; font-size:.78rem; color:var(--gray-600); line-height:1.5; }
+    .mwc-drop.locked { opacity:.5; pointer-events:none; filter:grayscale(.3); }
+    .mwc-note { font-size: .7rem; color: var(--gray-400); text-align: center; margin-top: 7px; }
+
+    /* ===== CHATBOT-ERSTELLEN-FORMULAR ===== */
+    .mwc-create { padding: 22px; overflow-y: auto; }
+    .mwc-create > p.lead { font-size: .9rem; color: var(--gray-600); margin-bottom: 4px; }
+    .mwc-create label { font-size: .82rem; font-weight: 700; color: var(--gray-600); display: block; margin: 14px 0 6px; }
+    .mwc-create input[type=text], .mwc-create textarea { width: 100%; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); padding: 10px 12px; font-size: .9rem; font-family: var(--font); }
+    .mwc-create input:focus, .mwc-create textarea:focus { outline: none; border-color: var(--accent); }
+    .mwc-create .emoji-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mwc-create .emoji-pick { width: 40px; height: 40px; border-radius: var(--radius-sm); border: 2px solid var(--gray-200); background: var(--white); font-size: 1.2rem; }
+    .mwc-create .emoji-pick.sel { border-color: var(--accent); background: rgba(196,122,43,.1); }
+
+    @media (max-width: 640px) {
+      .mwc-overlay { padding: 0; } .mwc-window { height: 100vh; max-height: none; border-radius: 0; }
+    }
+
+    /* ===== HOW IT WORKS ===== */
+    .steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+    .steps::before {
+      content: ''; position: absolute; left: 31px; top: 0; bottom: 0;
+      width: 2px; background: var(--gray-200);
+    }
+    .step { display: flex; gap: 32px; align-items: flex-start; padding: 0 0 48px; position: relative; }
+    .step:last-child { padding-bottom: 0; }
+    .step-num {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--accent); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; font-weight: 800;
+      flex-shrink: 0; position: relative; z-index: 1;
+      box-shadow: 0 0 0 6px var(--white), 0 0 0 8px rgba(196,122,43,0.2);
+    }
+    .step-content { padding-top: 10px; }
+    .step-content h3 { margin-bottom: 10px; }
+    .step-content p { font-size: 0.95rem; }
+    @media (max-width: 600px) {
+      .steps::before { left: 24px; }
+      .step-num { width: 48px; height: 48px; font-size: 1.1rem; }
+    }
+
+    /* ===== SCREENSHOTS / DEMO ===== */
+    .demo-container {
+      background: var(--primary); border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: var(--shadow-lg);
+      margin-top: 56px;
+    }
+    .demo-bar {
+      display: flex; gap: 8px; margin-bottom: 20px;
+    }
+    .demo-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+    }
+    .demo-dot:nth-child(1) { background: #ff5f57; }
+    .demo-dot:nth-child(2) { background: #ffbd2e; }
+    .demo-dot:nth-child(3) { background: #28ca41; }
+    .demo-screen {
+      background: var(--gray-100); border-radius: var(--radius-sm);
+      padding: 32px; min-height: 280px;
+      display: grid; grid-template-columns: 1fr 2fr; gap: 20px;
+    }
+    .demo-sidebar {
+      background: var(--white); border-radius: var(--radius-sm);
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .demo-nav-item {
+      padding: 10px 14px; border-radius: 6px; font-size: 0.8rem;
+      font-weight: 500; color: var(--gray-600); display: flex; gap: 8px; align-items: center;
+    }
+    .demo-nav-item.active { background: rgba(196,122,43,0.1); color: var(--accent); }
+    .demo-content-area {
+      background: var(--white); border-radius: var(--radius-sm); padding: 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .demo-card-row { display: flex; gap: 12px; }
+    .demo-mini-card {
+      flex: 1; background: var(--gray-50); border-radius: 8px; padding: 14px;
+      border: 1px solid var(--gray-200);
+    }
+    .demo-mini-card .label { font-size: 0.7rem; color: var(--gray-400); margin-bottom: 4px; }
+    .demo-mini-card .value { font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+    .demo-list-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; background: var(--gray-50); border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .demo-list-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    @media (max-width: 600px) {
+      .demo-screen { grid-template-columns: 1fr; }
+      .demo-sidebar { display: none; }
+    }
+
+    /* ===== PRICING ===== */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 8px;
+    }
+    .pricing-card {
+      background: var(--white); border: 2px solid var(--gray-200);
+      border-radius: var(--radius-lg); padding: 40px 32px;
+      position: relative; transition: all var(--transition);
+    }
+    .pricing-card:hover { box-shadow: var(--shadow-md); }
+    .pricing-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(196,122,43,0.1), var(--shadow-lg);
+    }
+    .pricing-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--white);
+      padding: 4px 18px; border-radius: 50px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; white-space: nowrap;
+    }
+    .pricing-name { font-size: 1rem; font-weight: 600; color: var(--gray-600); margin-bottom: 8px; }
+    .pricing-price { display: flex; align-items: baseline; gap: 6px; margin-bottom: 8px; }
+    .pricing-price strong { font-size: 2.5rem; font-weight: 800; }
+    .pricing-price span { color: var(--gray-400); font-size: 0.85rem; }
+    .pricing-desc { font-size: 0.9rem; margin-bottom: 28px; min-height: 44px; }
+    .pricing-features { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .pricing-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.9rem; color: var(--gray-600);
+    }
+    .pricing-feature .check { color: var(--success); font-size: 1rem; flex-shrink: 0; }
+    .pricing-feature .cross { color: var(--gray-400); font-size: 1rem; flex-shrink: 0; }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: var(--radius); padding: 32px;
+      transition: all var(--transition);
+    }
+    .testimonial-card:hover { box-shadow: var(--shadow-md); }
+    .testimonial-stars { color: var(--accent); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
+    .testimonial-text { font-size: 0.95rem; line-height: 1.7; color: var(--gray-600); margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 700; font-size: 1rem; flex-shrink: 0;
+    }
+    .testimonial-name { font-weight: 600; font-size: 0.9rem; }
+    .testimonial-role { font-size: 0.8rem; color: var(--gray-400); }
+
+    /* ===== FAQ ===== */
+    .faq-list { max-width: 740px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--gray-200); }
+    .faq-question {
+      width: 100%; text-align: left; padding: 22px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      background: none; border: none; cursor: pointer;
+      font-size: 1rem; font-weight: 600; color: var(--primary);
+      gap: 16px;
+    }
+    .faq-question:hover { color: var(--accent); }
+    .faq-arrow {
+      font-size: 1.2rem; color: var(--accent); flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .faq-answer {
+      padding: 0 0 22px; font-size: 0.95rem; line-height: 1.7;
+      color: var(--gray-600); display: none;
+    }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+    /* ===== CONTACT ===== */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 64px; align-items: start; }
+    @media (max-width: 800px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info p { margin-bottom: 32px; }
+    .contact-items { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: var(--radius-sm);
+      background: rgba(196,122,43,0.1); display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-item-text strong { display: block; font-size: 0.85rem; color: var(--gray-400); margin-bottom: 2px; }
+    .contact-item-text span { font-weight: 500; font-size: 0.95rem; }
+
+    /* ===== FORM ===== */
+    .form-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      padding: 40px; box-shadow: var(--shadow-md);
+      border: 1px solid var(--gray-200);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-group label { font-size: 0.875rem; font-weight: 600; color: var(--gray-800); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 13px 16px; border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm); font-family: var(--font);
+      font-size: 0.95rem; color: var(--primary); background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(196,122,43,0.15);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--gray-400); }
+    .form-note { font-size: 0.8rem; color: var(--gray-400); margin-top: 12px; }
+    .form-success {
+      display: none; background: rgba(45,138,78,0.1); border: 1px solid rgba(45,138,78,0.3);
+      border-radius: var(--radius-sm); padding: 16px;
+      color: var(--success); font-weight: 500; font-size: 0.95rem;
+      text-align: center; margin-top: 16px;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: var(--radius-lg);
+      width: 100%; max-width: 460px;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+      animation: modalIn 0.3s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(-20px) scale(0.97); }
+      to { opacity: 1; transform: none; }
+    }
+    .modal-header {
+      padding: 28px 32px 0; display: flex; align-items: flex-start; justify-content: space-between;
+    }
+    .modal-header-logo { display: flex; align-items: center; }
+    .modal-close {
+      background: none; border: none; font-size: 1.4rem; color: var(--gray-400);
+      cursor: pointer; padding: 4px; line-height: 1;
+      transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--primary); }
+    .modal-body { padding: 20px 32px 32px; }
+    .modal-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+    .modal-sub { font-size: 0.9rem; color: var(--gray-600); margin-bottom: 28px; }
+    .modal-tabs {
+      display: flex; gap: 0; border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 28px;
+    }
+    .modal-tab {
+      flex: 1; padding: 10px; text-align: center;
+      font-size: 0.9rem; font-weight: 600; background: none; border: none;
+      color: var(--gray-400); cursor: pointer; transition: all var(--transition);
+    }
+    .modal-tab.active { background: var(--accent); color: var(--white); }
+    .modal-form-group { margin-bottom: 16px; }
+    .modal-form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--gray-800); }
+    .modal-form-group input {
+      width: 100%; padding: 12px 16px;
+      border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+      font-family: var(--font); font-size: 0.95rem; color: var(--primary);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .modal-form-group input:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(196,122,43,0.15);
+    }
+    .modal-forgot { text-align: right; margin-top: -8px; margin-bottom: 16px; }
+    .modal-forgot a { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+    .modal-divider {
+      display: flex; align-items: center; gap: 12px; margin: 20px 0;
+      font-size: 0.8rem; color: var(--gray-400);
+    }
+    .modal-divider::before, .modal-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--gray-200);
+    }
+    .modal-social { display: flex; gap: 10px; }
+    .modal-social-btn {
+      flex: 1; padding: 11px; border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm); background: var(--white);
+      font-size: 0.85rem; font-weight: 500; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all var(--transition);
+    }
+    .modal-social-btn:hover { border-color: var(--accent); background: var(--gray-50); }
+    .modal-footer-note { text-align: center; font-size: 0.8rem; color: var(--gray-400); margin-top: 20px; }
+    .modal-footer-note a { color: var(--accent); font-weight: 500; }
+
+    /* ===== NEWSLETTER ===== */
+    .newsletter-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .newsletter-text h2 { margin-bottom: 8px; }
+    .newsletter-text p { max-width: 480px; }
+    .newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .newsletter-form input {
+      padding: 14px 20px; border: 2px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-sm); background: rgba(255,255,255,0.1);
+      color: var(--white); font-family: var(--font); font-size: 0.95rem;
+      min-width: 280px;
+    }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.5); }
+    .newsletter-form input:focus { outline: none; border-color: var(--accent); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #111; color: rgba(255,255,255,0.7);
+      padding: 72px 0 0;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+      padding-bottom: 56px;
+    }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-brand .footer-logo {
+      display: flex; align-items: center; margin-bottom: 16px;
+    }
+    .footer-brand p { font-size: 0.9rem; line-height: 1.7; max-width: 300px; margin-bottom: 20px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6); font-size: 0.8rem; font-weight: 700;
+      transition: all var(--transition);
+    }
+    .footer-social a:hover { background: var(--accent); color: var(--white); }
+    .footer-col h4 { color: var(--white); font-size: 0.9rem; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a {
+      font-size: 0.875rem; color: rgba(255,255,255,0.55);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 0;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { font-size: 0.8rem; color: rgba(255,255,255,0.35); transition: color var(--transition); }
+    .footer-bottom-links a:hover { color: var(--accent); }
+
+    /* ===== NOTIFICATION TOAST ===== */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 3000;
+      background: var(--primary); color: var(--white);
+      padding: 14px 22px; border-radius: var(--radius-sm);
+      font-size: 0.9rem; font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px); opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 340px;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+    #toast .toast-icon { color: var(--accent); margin-right: 8px; }
+
+    /* ===== BACK TO TOP ===== */
+    #back-top {
+      position: fixed; bottom: 24px; left: 24px; z-index: 1000;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--accent); color: var(--white); border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; box-shadow: var(--shadow-md);
+      opacity: 0; transform: translateY(20px);
+      transition: all var(--transition); cursor: pointer;
+    }
+    #back-top.visible { opacity: 1; transform: none; }
+    #back-top:hover { background: var(--accent-dark); }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== COOKIE BANNER ===== */
+    #cookie-banner {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
+      background: var(--primary); color: var(--white);
+      padding: 20px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+      transform: translateY(100%); transition: transform 0.4s ease;
+    }
+    #cookie-banner.show { transform: none; }
+    #cookie-banner p { font-size: 0.875rem; color: rgba(255,255,255,0.7); max-width: 700px; }
+    #cookie-banner p a { color: var(--accent); }
+    .cookie-actions { display: flex; gap: 10px; }
+
+    /* ===== LANGUAGE SWITCHER ===== */
+    .lang-switcher {
+      display: flex; align-items: center; gap: 4px;
+      background: var(--gray-100); border-radius: 50px;
+      padding: 3px; margin-left: 8px;
+    }
+    .lang-btn {
+      display: flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600;
+      border: none; background: transparent;
+      color: var(--gray-400); cursor: pointer;
+      transition: all var(--transition); letter-spacing: 0.03em;
+    }
+    .lang-btn:hover { color: var(--primary); }
+    .lang-btn.active {
+      background: var(--white); color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    }
+    .lang-btn .flag { width: 18px; height: 12px; border-radius: 2px; display: inline-block; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+    @media (max-width: 768px) { .lang-switcher { display: none; } }
+    /* mobile lang switcher inside mobile menu */
+    .nav-mobile-lang {
+      display: flex; justify-content: center; gap: 8px; margin-top: 8px;
+    }
+    .nav-mobile-lang .lang-btn {
+      background: var(--gray-100); padding: 7px 16px;
+    }
+    .nav-mobile-lang .lang-btn.active {
+      background: var(--accent); color: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fehlende clipPath-Definition für alle Logo-SVGs (#gc). Ohne sie wird die Zahnrad-Basis weggeclippt. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><clipPath id="gc"><rect x="0" y="0" width="200" height="200"/></clipPath></defs>
+</svg>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="meisterwissen.ai home">
+        <img src="meisterwissen-logo-web.svg" alt="meisterwissen.ai" style="height:48px;width:auto;">
+      </a>
+
+      <ul class="nav-links" role="navigation" aria-label="Hauptnavigation">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#chatbots">Chatbots</a></li>
+        <li><a href="#how-it-works" data-i18n="nav.hiw">So funktioniert's</a></li>
+        <li><a href="#pricing" data-i18n="nav.pricing">Preise</a></li>
+        <li><a href="#ueber-uns" data-i18n="nav.about">Über uns</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Sprache / Language">
+          <button class="lang-btn active" data-lang="de" onclick="setLang('de')"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="3" fill="#000"/><rect width="5" height="2" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg> DE</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30 M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30 M60,0 0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg> EN</button>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="openModal('login')" data-i18n="nav.login">Anmelden</button>
+        <button class="btn btn-primary btn-sm" onclick="openModal('register')" data-i18n="nav.start">Früh-Zugang</button>
+      </div>
+
+      <button class="nav-burger" id="burger" aria-label="Menü öffnen" data-i18n-aria="nav.menu_aria" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="nav-mobile" id="mobile-menu" role="navigation" aria-label="Mobile Navigation">
+      <a href="#features" onclick="closeMenu()">Features</a>
+      <a href="#chatbots" onclick="closeMenu()">Chatbots</a>
+      <a href="#how-it-works" onclick="closeMenu()" data-i18n="nav.hiw">So funktioniert's</a>
+      <a href="#pricing" onclick="closeMenu()" data-i18n="nav.pricing">Preise</a>
+      <a href="#faq" onclick="closeMenu()">FAQ</a>
+      <a href="#contact" onclick="closeMenu()" data-i18n="nav.contact">Kontakt</a>
+      <div class="nav-mobile-actions">
+        <button class="btn btn-outline btn-sm" onclick="closeMenu(); openModal('login')" data-i18n="nav.login">Anmelden</button>
+        <button class="btn btn-primary btn-sm" onclick="closeMenu(); openModal('register')" data-i18n="nav.start">Kostenlos starten</button>
+      </div>
+      <div class="nav-mobile-lang">
+        <button class="lang-btn active" data-lang="de" onclick="setLang('de');closeMenu()"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="3" fill="#000"/><rect width="5" height="2" y="1" fill="#DD0000"/><rect width="5" height="1" y="2" fill="#FFCE00"/></svg> DE</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en');closeMenu()"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30 M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30 M60,0 0,30" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg> EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge" data-i18n="hero.badge">🚀 Jetzt Früh-Zugang sichern</div>
+        <h1 class="hero-title" data-i18n-html="hero.title">Das Wissen der<br><em>Meister.</em> Digital.</h1>
+        <p class="hero-sub" data-i18n="hero.sub">Sichere das Wissen deiner besten Leute – und finde jede Antwort in Sekunden. Die KI-Plattform fürs deutsche Handwerk.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary btn-lg" onclick="openModal('register')" data-i18n="hero.cta1">Früh-Zugang anmelden</button>
+          <button class="btn btn-outline btn-lg" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})" data-i18n="hero.cta2">Wie es funktioniert ↓</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>10+</strong>
+            <span data-i18n="hero.stat1_label">Handwerksgewerke</span>
+          </div>
+          <div class="hero-stat">
+            <strong data-i18n="hero.stat2_val">100 %</strong>
+            <span data-i18n="hero.stat2_label">DSGVO-konform</span>
+          </div>
+          <div class="hero-stat">
+            <strong>EU-KI</strong>
+            <span data-i18n="hero.stat3_label">Mistral AI, Frankreich</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-logo">
+            <img src="meisterwissen-logo-web.svg" alt="meisterwissen.ai" style="width:200px;height:auto;">
+          </div>
+          <p data-i18n="hero.card_sub">Dein digitales Handwerks-Gehirn</p>
+          <div class="hero-card-features">
+            <div class="hero-card-feature"><span class="icon">🔧</span><span data-i18n="hero.card_feat1">Handwerk-spezifisches Wissen</span></div>
+            <div class="hero-card-feature"><span class="icon">🤖</span><span data-i18n="hero.card_feat2">KI-Assistent rund um die Uhr</span></div>
+            <div class="hero-card-feature"><span class="icon">📚</span><span data-i18n="hero.card_feat3">Team-Wissen zentral speichern</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRUST ===== -->
+<div id="trust">
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-item" data-i18n="trust.item1">🏗️ Entwickelt für das Handwerk</div>
+      <div class="trust-item" data-i18n="trust.item2">🔒 DSGVO-konform · EU-Hosting</div>
+      <div class="trust-item" data-i18n="trust.item3">⚡ Keine IT-Kenntnisse nötig</div>
+      <div class="trust-item" data-i18n="trust.item4">🤝 Für alle Handwerksberufe</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label">Features</span>
+      <h2 class="section-title" data-i18n="feat.title">Alles, was dein Betrieb braucht</h2>
+      <p class="section-sub" data-i18n="feat.sub">Eine Plattform – vom digitalen Wissensspeicher bis zum KI-Assistenten.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🧠</div>
+        <h3 data-i18n="feat1.title">KI-Wissensassistent</h3>
+        <p data-i18n="feat1.text">Frag in normaler Sprache – und bekomm sofort die richtige Antwort aus deinem Betriebs-Wissen.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📋</div>
+        <h3 data-i18n="feat2.title">Wissensdatenbank</h3>
+        <p data-i18n="feat2.text">Arbeitsanweisungen, Checklisten und Lösungen strukturiert gespeichert – immer griffbereit.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">👥</div>
+        <h3 data-i18n="feat3.title">Team-Wissen teilen</h3>
+        <p data-i18n="feat3.text">Das Know-how des ganzen Teams gesichert und für jeden zugänglich.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📱</div>
+        <h3 data-i18n="feat4.title">Mobil nutzbar</h3>
+        <p data-i18n="feat4.text">Läuft im Browser auf PC, Tablet und Smartphone – kein App-Download nötig.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔗</div>
+        <h3 data-i18n="feat5.title">Integrationen <span style="font-size:.75rem;color:var(--accent);font-weight:600">In Entwicklung</span></h3>
+        <p data-i18n="feat5.text">Geplant: Anbindung an Handwerkersoftware wie Lexware, sevDesk und mehr.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3 data-i18n="feat6.title">Analyse &amp; Berichte <span style="font-size:.75rem;color:var(--accent);font-weight:600">In Entwicklung</span></h3>
+        <p data-i18n="feat6.text">Sieh, was am meisten gesucht wird und wo noch Wissen fehlt.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🛡️</div>
+        <h3 data-i18n="feat7.title">DSGVO &amp; Sicherheit</h3>
+        <p data-i18n="feat7.text">Verschlüsselt übertragen (TLS). EU-konformes Hosting. Voll DSGVO-konform.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🎓</div>
+        <h3 data-i18n="feat8.title">Ausbildung &amp; Onboarding</h3>
+        <p data-i18n="feat8.text">Azubis und neue Leute lernen schneller – mit Lernpfaden aus echtem Betriebs-Wissen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHATBOT USE-CASES ===== -->
+<section id="chatbots" class="section section--gray">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label" data-i18n="chat.label">Anwendungsfälle</span>
+      <h2 class="section-title" data-i18n="chat.title">Ein Chatbot für jede Aufgabe im Betrieb</h2>
+      <p class="section-sub" data-i18n="chat.sub">Aus deinem Wissen werden spezialisierte Assistenten – für jeden Bereich der passende. Karte anklicken, loslegen.</p>
+    </div>
+    <div class="features-grid">
+
+      <a href="chat.html?bot=onboarding" onclick="openChat('onboarding');return false;" class="feature-card usecase-card reveal">
+        <div class="feature-icon">🚀</div>
+        <h3 data-i18n="chat1.title">Onboarding</h3>
+        <p data-i18n="chat1.text">Neue Mitarbeiter arbeiten sich selbst ein – Fragen zu Abläufen, Werkzeugen und Betriebsregeln, beantwortet ab dem ersten Tag.</p>
+        <span class="usecase-link" data-i18n="chat.open">Öffnen →</span>
+      </a>
+
+      <a href="chat.html?bot=azubi" onclick="openChat('azubi');return false;" class="feature-card usecase-card reveal">
+        <div class="feature-icon">🎓</div>
+        <h3 data-i18n="chat2.title">Azubi-Wissen</h3>
+        <p data-i18n="chat2.text">Erklärt Fachbegriffe, Arbeitsschritte und Prüfungsthemen auf Azubi-Niveau – rund um die Uhr und ohne Hemmschwelle.</p>
+        <span class="usecase-link" data-i18n="chat.open">Öffnen →</span>
+      </a>
+
+      <a href="chat.html?bot=projekt" onclick="openChat('projekt');return false;" class="feature-card usecase-card reveal">
+        <div class="feature-icon">🏗️</div>
+        <h3 data-i18n="chat3.title">Projektwissen</h3>
+        <p data-i18n="chat3.text">Alle Infos, Pläne und Entscheidungen einer Baustelle an einem Ort – jeder im Team bekommt sofort Auskunft zum Stand.</p>
+        <span class="usecase-link" data-i18n="chat.open">Öffnen →</span>
+      </a>
+
+      <a href="chat.html?bot=fachwissen" onclick="openChat('fachwissen');return false;" class="feature-card usecase-card reveal">
+        <div class="feature-icon">🔧</div>
+        <h3 data-i18n="chat4.title">Fachwissen</h3>
+        <p data-i18n="chat4.text">Fehlerbilder, Normen, Hersteller-Infos und bewährte Lösungen für dein Gewerk – das Expertenwissen deines Betriebs, sofort abrufbar.</p>
+        <span class="usecase-link" data-i18n="chat.open">Öffnen →</span>
+      </a>
+
+      <a href="chat.html?bot=neu" onclick="openCreateBot();return false;" class="feature-card usecase-card reveal">
+        <div class="feature-icon">➕</div>
+        <h3 data-i18n="chat5.title">Dein eigener Chatbot</h3>
+        <p data-i18n="chat5.text">Wartung, Kundenservice, Materiallager – erstelle in Minuten einen eigenen Chatbot für jeden Anwendungsfall im Betrieb.</p>
+        <span class="usecase-link" data-i18n="chat.create">Erstellen →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how-it-works" class="section section--gray">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label" data-i18n="hiw.label">So funktioniert's</span>
+      <h2 class="section-title" data-i18n="hiw.title">In 3 Schritten zur Wissensplattform</h2>
+      <p class="section-sub" data-i18n="hiw.sub">Kein technisches Vorwissen nötig. Du bist in weniger als 30 Minuten startklar.</p>
+    </div>
+    <div style="max-width: 640px; margin: 0 auto;">
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3 data-i18n="hiw.step1.title">Betrieb anlegen &amp; Team einladen</h3>
+            <p data-i18n="hiw.step1.text">Registriere deinen Betrieb kostenlos und lade Mitarbeiter mit wenigen Klicks ein. Jeder bekommt seinen eigenen Zugang mit den richtigen Rechten.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3 data-i18n="hiw.step2.title">Wissen erfassen &amp; strukturieren</h3>
+            <p data-i18n="hiw.step2.text">Tippe Wissen ein, lade Dokumente hoch oder diktiere per Sprache. Die KI hilft dir beim Strukturieren und Kategorisieren automatisch.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3 data-i18n="hiw.step3.title">Jederzeit abrufen &amp; nutzen</h3>
+            <p data-i18n="hiw.step3.text">Stell eine Frage – per Text oder Sprache – und bekomme sofort die passende Antwort aus deiner eigenen Wissensdatenbank. Auf jedem Gerät.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fake App Preview -->
+    <div class="demo-container reveal">
+      <div class="demo-bar">
+        <div class="demo-dot"></div>
+        <div class="demo-dot"></div>
+        <div class="demo-dot"></div>
+      </div>
+      <div class="demo-screen">
+        <div class="demo-sidebar">
+          <div class="demo-nav-item active">🏠 Dashboard</div>
+          <div class="demo-nav-item">📚 Wissen</div>
+          <div class="demo-nav-item">🤖 KI-Assistent</div>
+          <div class="demo-nav-item">👥 Team</div>
+          <div class="demo-nav-item">📊 Berichte</div>
+          <div class="demo-nav-item">⚙️ Einstellungen</div>
+        </div>
+        <div class="demo-content-area">
+          <div class="demo-card-row">
+            <div class="demo-mini-card">
+              <div class="label">Einträge</div>
+              <div class="value">248</div>
+            </div>
+            <div class="demo-mini-card">
+              <div class="label">Team</div>
+              <div class="value">7 Nutzer</div>
+            </div>
+            <div class="demo-mini-card">
+              <div class="label">Suchen heute</div>
+              <div class="value">32</div>
+            </div>
+          </div>
+          <div class="demo-list-item"><div class="dot"></div> Fehlercode E04 – Heizungsanlage Vitodens → Lösung gefunden</div>
+          <div class="demo-list-item"><div class="dot"></div> Neue Checkliste: Rohinstallation Sanitär hinzugefügt</div>
+          <div class="demo-list-item"><div class="dot"></div> Mitarbeiter Lukas hat 3 Einträge aktualisiert</div>
+          <div class="demo-list-item"><div class="dot"></div> Azubi-Lernpfad "Grundinstallation" zu 80% abgeschlossen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing" class="section">
+  <style>
+    .pricing-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:none;border-top:1px solid var(--gray-200);margin-top:6px;padding:14px 0 2px;font-size:.85rem;font-weight:700;color:var(--accent);cursor:pointer;text-align:left}
+    .pricing-toggle .pt-arrow{transition:transform .25s;font-size:.8rem}
+    .pricing-toggle[aria-expanded="true"] .pt-arrow{transform:rotate(180deg)}
+    .pricing-extra{max-height:0;overflow:hidden;transition:max-height .32s ease;margin-bottom:22px}
+    .pricing-extra.open{max-height:340px}
+    .pricing-rights{list-style:none;display:flex;flex-direction:column;gap:9px;margin:12px 0 2px}
+    .pricing-rights li{display:flex;gap:8px;font-size:.85rem;color:var(--gray-600);line-height:1.4}
+    .pricing-rights .check{color:var(--success);flex-shrink:0}.pricing-rights .cross{color:var(--gray-400);flex-shrink:0}
+  </style>
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label" data-i18n="price.label">Preise</span>
+      <h2 class="section-title" data-i18n="price.title">Einfache, faire Preise</h2>
+      <p class="section-sub" data-i18n="price.sub">Geplante Preise ab Launch Q3 2026. Jetzt kostenlos Früh-Zugang sichern – kein Kleingedrucktes.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <div class="pricing-name">Azubi</div>
+        <div class="pricing-price"><strong>0 €</strong><span data-i18n="price.period">/ Monat</span></div>
+        <p class="pricing-desc" data-i18n="starter.desc">Perfekt zum Ausprobieren. Für Einzelpersonen und kleine Teams.</p>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="starter.f1">Bis zu 2 Nutzer</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="starter.f2">50 Wissenseinträge</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="starter.f3">KI-Assistent (10 Anfragen/Tag)</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="starter.f4">Browser (mobil nutzbar)</span></li>
+          <li class="pricing-feature"><span class="cross">✗</span> <span data-i18n="starter.f5">Team-Features</span></li>
+          <li class="pricing-feature"><span class="cross">✗</span> <span data-i18n="starter.f6">Integrationen</span></li>
+          <li class="pricing-feature"><span class="cross">✗</span> <span data-i18n="starter.f7">Berichte &amp; Analyse</span></li>
+        </ul>
+        <button type="button" class="pricing-toggle" onclick="togglePriceInfo(this)" aria-expanded="false">🎓 Rolle &amp; Rechte: Azubi <span class="pt-arrow">▾</span></button>
+        <div class="pricing-extra">
+          <ul class="pricing-rights">
+            <li><span class="check">✓</span> Chats &amp; Azubi-Wissen nutzen</li>
+            <li><span class="check">✓</span> Spracheingabe &amp; PDF-Export</li>
+            <li><span class="check">✓</span> Berichtsheft führen &amp; exportieren</li>
+            <li><span class="cross">✗</span> Wissen bearbeiten</li>
+            <li><span class="cross">✗</span> Mitarbeiter einladen &amp; verwalten</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline btn-full" onclick="openModal('register')" data-i18n="price.cta_early">Früh-Zugang anmelden</button>
+      </div>
+      <div class="pricing-card featured reveal">
+        <div class="pricing-badge" data-i18n="meister.badge">Beliebteste Wahl</div>
+        <div class="pricing-name">Geselle</div>
+        <div class="pricing-price"><strong>49 €</strong><span data-i18n="price.period">/ Monat</span></div>
+        <p class="pricing-desc" data-i18n="meister.desc">Für wachsende Betriebe mit Team. Alles was du brauchst.</p>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="meister.f1">Bis zu 15 Nutzer</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="meister.f2">Unbegrenzte Einträge</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="meister.f3">KI-Assistent (unbegrenzt)</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="meister.f4">Alle Team-Features</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="meister.f5">3 Integrationen</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="meister.f6">Berichte &amp; Analyse</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="meister.f7">Prioritäts-Support</span></li>
+        </ul>
+        <button type="button" class="pricing-toggle" onclick="togglePriceInfo(this)" aria-expanded="false">🔧 Rolle &amp; Rechte: Geselle / Mitarbeiter <span class="pt-arrow">▾</span></button>
+        <div class="pricing-extra">
+          <ul class="pricing-rights">
+            <li><span class="check">✓</span> Alles aus Azubi</li>
+            <li><span class="check">✓</span> Wissen beitragen &amp; bearbeiten</li>
+            <li><span class="check">✓</span> Mitarbeiter einladen</li>
+            <li><span class="check">✓</span> Eigene Chatbots erstellen</li>
+            <li><span class="check">✓</span> Einfache Rechte-Verwaltung</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="openModal('register')" data-i18n="price.cta_early">Früh-Zugang anmelden</button>
+      </div>
+      <div class="pricing-card reveal">
+        <div class="pricing-name" data-i18n="betrieb.name">Meister</div>
+        <div class="pricing-price"><strong>199 €</strong><span data-i18n="price.period">/ Monat</span></div>
+        <p class="pricing-desc" data-i18n="betrieb.desc">Für größere Betriebe mit besonderen Anforderungen.</p>
+        <ul class="pricing-features">
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="betrieb.f1">Unbegrenzte Nutzer</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="betrieb.f2">Unbegrenzte Einträge</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="betrieb.f3">KI-Assistent (unbegrenzt)</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="betrieb.f4">Alle Team-Features</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="betrieb.f5">Alle Integrationen</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="betrieb.f6">Erweiterte Berichte</span></li>
+          <li class="pricing-feature"><span class="check">✓</span> <span data-i18n="betrieb.f7">Persönlicher Onboarding-Coach</span></li>
+        </ul>
+        <button type="button" class="pricing-toggle" onclick="togglePriceInfo(this)" aria-expanded="false">👑 Rolle &amp; Rechte: Inhaber / Meister <span class="pt-arrow">▾</span></button>
+        <div class="pricing-extra">
+          <ul class="pricing-rights">
+            <li><span class="check">✓</span> Alles aus Geselle</li>
+            <li><span class="check">✓</span> Rollen &amp; Rechte granular verwalten</li>
+            <li><span class="check">✓</span> Alle Integrationen</li>
+            <li><span class="check">✓</span> Erweiterte Berichte &amp; Auswertungen</li>
+            <li><span class="check">✓</span> Voller Admin-Zugriff</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline btn-full" onclick="openModal('register')" data-i18n="betrieb.btn">Kontakt aufnehmen</button>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:32px; font-size:0.875rem; color:var(--gray-400);" data-i18n="price.note">Alle Preise zzgl. MwSt. · Monatlich kündbar · Keine Einrichtungsgebühr · Geplanter Launch Q3 2026</p>
+  </div>
+</section>
+
+<script>
+  function togglePriceInfo(btn){
+    const ex = btn.nextElementSibling;
+    if(!ex) return;
+    const open = ex.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+</script>
+
+<!-- ===== FRÜH-ZUGANG / GRÜNDUNGSNUTZER ===== -->
+<section id="testimonials" class="section section--gray">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label">Früh-Zugang</span>
+      <h2 class="section-title">Sei einer der ersten 50 Betriebe</h2>
+      <p class="section-sub">MeisterWissen.ai befindet sich im Aufbau. Trag dich jetzt ein – Gründungsnutzer erhalten dauerhaft 50 % Rabatt und direkten Einfluss auf die Entwicklung.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <div style="font-size:2.5rem">🏗️</div>
+        <h3 style="font-size:1.1rem;font-weight:700">Plattform im Aufbau</h3>
+        <p style="font-size:.95rem;line-height:1.7">Der KI-Chatbot ist live – die volle Plattform kommt Q3/2026. Melde dich jetzt an und wir informieren dich als Erste/r.</p>
+        <button class="btn btn-primary btn-sm" onclick="openModal('register')">Jetzt Platz reservieren</button>
+      </div>
+      <div class="testimonial-card reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <div style="font-size:2.5rem">💡</div>
+        <h3 style="font-size:1.1rem;font-weight:700">Gründungsnutzer-Vorteile</h3>
+        <p style="font-size:.95rem;line-height:1.7">Dauerhaft 50 % Rabatt · Direkter Draht zum Gründer · Deine Anforderungen fließen in die Entwicklung ein · Kostenloser Onboarding-Support.</p>
+      </div>
+      <div class="testimonial-card reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+        <div style="font-size:2.5rem">💬</div>
+        <h3 style="font-size:1.1rem;font-weight:700">Schreib uns direkt</h3>
+        <p style="font-size:.95rem;line-height:1.7">Fragen? Interesse? Einfach an <a href="mailto:info@meisterwissen.ai" style="color:var(--accent)">info@meisterwissen.ai</a> schreiben oder WhatsApp: <a href="https://wa.me/4915158886217" style="color:#25D366" target="_blank" rel="noopener">+49 151 588 86 217</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÜBER UNS ===== -->
+<section id="ueber-uns" class="section section--gray">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- VISUAL / LINKE SEITE -->
+      <div class="about-visual reveal">
+        <div class="about-logo-wrap">
+          <img src="meisterwissen-logo-web.svg" alt="meisterwissen.ai" style="width:100%;max-width:100%;">
+        </div>
+        <div class="about-stats">
+          <div class="about-stat">
+            <strong data-i18n-html="about.stat1_val">Jun <em>'26</em></strong>
+            <span data-i18n="about.stat1_label">Launch 🚀</span>
+          </div>
+          <div class="about-stat">
+            <strong>€<em>5M</em></strong>
+            <span data-i18n="about.stat2_label">Ziel in 5 Jahren</span>
+          </div>
+          <div class="about-stat">
+            <strong data-i18n-html="about.stat3_val"><em>KI</em>-first</strong>
+            <span data-i18n="about.stat3_label">Entwicklungsansatz</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT / RECHTE SEITE -->
+      <div class="about-content reveal">
+        <span class="section-label" data-i18n="nav.about">Über uns</span>
+        <h2 data-i18n-html="about.title">Wir bewahren das <span style="color:var(--accent)">Wissen</span>, das das Handwerk trägt</h2>
+
+        <p class="about-lead" data-i18n="about.lead">Dem Handwerk gehen die Fachkräfte aus – und mit jeder Generation, die in Rente geht, verschwindet jahrzehntelange Erfahrung. Geht ein Meister, geht oft das halbe Betriebs-Wissen mit ihm: unbezahlbar, und viel zu schnell verloren.</p>
+
+        <p data-i18n-html="about.body">Das ist das Problem, das wir lösen. <strong>Unsere Mission:</strong> das <span style="color:var(--accent)">Erfahrungswissen</span> des Handwerks sichern, bevor es verloren geht – digital, strukturiert und für jeden im Betrieb abrufbar. So bleibt Können erhalten, lernen Azubis schneller und bleiben Betriebe handlungsfähig, auch wenn erfahrene Leute gehen.</p>
+
+        <blockquote class="about-quote" data-i18n-html="about.quote">
+          „Wenn ein Meister in Rente geht, darf sein Wissen nicht mit ihm verschwinden. Wir geben dem Handwerk ein <span style="color:var(--accent)">Gedächtnis</span> – damit Erfahrung dort bleibt, wo sie gebraucht wird."
+        </blockquote>
+
+        <div class="about-founder">
+          <div class="founder-avatar">MK</div>
+          <div class="founder-info">
+            <strong data-i18n="about.founder_by">Gegründet von Matthias Kunze</strong>
+            <span data-i18n="about.founder_title">damit Handwerkswissen nicht verloren geht.</span>
+          </div>
+        </div>
+
+        <div class="about-values">
+          <div class="about-value">
+            <span class="about-value-icon">🏗️</span>
+            <div>
+              <strong data-i18n="about.val1_title">Aus der Praxis</strong>
+              <p data-i18n="about.val1_text">Wir denken in Betrieben, nicht in Powerpoints. Jede Funktion entsteht aus echten Anforderungen des Handwerks-Alltags.</p>
+            </div>
+          </div>
+          <div class="about-value">
+            <span class="about-value-icon">🤖</span>
+            <div>
+              <strong>KI-first</strong>
+              <p data-i18n="about.val2_text">Technologie, die sich dem Handwerk anpasst – nicht umgekehrt. Einfach, schnell, zuverlässig auf jedem Gerät.</p>
+            </div>
+          </div>
+          <div class="about-value">
+            <span class="about-value-icon">🇪🇺</span>
+            <div>
+              <strong>EU-konform &amp; sicher</strong>
+              <p data-i18n="about.val3_text">DSGVO-konform, EU-Hosting über Cloudflare, KI über Mistral AI (Frankreich, EU). Dein Versprechen an jeden Betrieb.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title" data-i18n="faq.title">Häufige Fragen</h2>
+      <p class="section-sub" data-i18n="faq.sub">Du hast eine Frage, die hier nicht steht? Schreib uns einfach.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq1.q">Brauche ich technische Vorkenntnisse?</span>
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer" data-i18n="faq1.a">Nein. MeisterWissen.ai ist so einfach wie WhatsApp. Du brauchst kein IT-Wissen – wenn du ein Smartphone bedienen kannst, kannst du auch MeisterWissen.ai nutzen. Wir begleiten dich beim Start.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq2.q">Ist mein Wissen sicher und privat?</span>
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer" data-i18n="faq2.a">Ja. Alle Daten werden verschlüsselt übertragen (TLS/HTTPS). Das Hosting erfolgt über Cloudflare (EU, DSGVO-konform nach Data Privacy Framework und Standardvertragsklauseln). Die KI läuft über Mistral AI mit Sitz in Frankreich (EU). Vollständig DSGVO-konform.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq3.q">Kann ich jederzeit kündigen?</span>
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer" data-i18n="faq3.a">Ja. Du kannst jederzeit mit einer Frist von einem Tag zum Monatsende kündigen. Keine Mindestlaufzeit, keine Kündigungsgebühren. Deine Daten kannst du vorher vollständig exportieren.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq4.q">Wie lange dauert die Einrichtung?</span>
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer" data-i18n="faq4.a">Die Grundeinrichtung dauert etwa 20 Minuten. Du legst deinen Betrieb an, lädst Mitarbeiter ein und kannst sofort mit dem Erfassen von Wissen beginnen. Für einen Betrieb mit 10+ Mitarbeitern bieten wir auch kostenloses Onboarding an.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq5.q">Welche Handwerksberufe werden unterstützt?</span>
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer" data-i18n="faq5.a">Alle! MeisterWissen.ai ist nicht branchenspezifisch eingeschränkt. Ob Elektriker, Sanitär &amp; Heizung, Tischler, Maler, Maurer, KFZ-Mechatroniker oder Friseur – die Plattform passt sich deinem Betrieb an.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          <span data-i18n="faq6.q">Gibt es eine App für Smartphones?</span>
+          <span class="faq-arrow">▾</span>
+        </button>
+        <div class="faq-answer" data-i18n="faq6.a">MeisterWissen.ai läuft als Web-App direkt im Browser – auf PC, Tablet und Smartphone, ohne App-Download. Eine native App für iOS und Android ist in Planung. Die Webseite läuft mobil optimiert auf allen gängigen Geräten.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFIZIELLE QUELLEN / VERBÄNDE ===== -->
+<section id="quellen" class="section">
+  <style>
+    .src-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0 16px}
+    .src-card{display:block;background:var(--white);border:1px solid var(--gray-200);border-radius:var(--radius);padding:20px;text-decoration:none;color:inherit;transition:border-color .15s,box-shadow .15s}
+    .src-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+    .src-card .src-name{font-weight:700;font-size:1rem;display:flex;align-items:center;gap:8px}
+    .src-card .src-desc{font-size:.84rem;color:var(--gray-600);margin-top:6px;line-height:1.5}
+    .src-card .src-url{font-size:.78rem;color:var(--accent);margin-top:10px;word-break:break-all}
+    .src-disc{font-size:.78rem;color:var(--gray-400);text-align:center;max-width:680px;margin:8px auto 0;line-height:1.6}
+    @media(max-width:760px){.src-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.src-grid{grid-template-columns:1fr}}
+  </style>
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="section-label">Nützliche Quellen</span>
+      <h2 class="section-title">Offizielle Anlaufstellen fürs Handwerk</h2>
+      <p class="section-sub">Geprüfte, offizielle Stellen – für alle frei zugänglich. Beispielhafte Auswahl, jeweils zur offiziellen Startseite, damit die Inhalte stets aktuell bleiben.</p>
+    </div>
+    <div class="src-grid">
+      <a class="src-card reveal" href="https://www.handwerkskammer.de/" target="_blank" rel="noopener noreferrer nofollow external">
+        <span class="src-name">🏛️ Handwerkskammer</span>
+        <span class="src-desc">Deine regionale Kammer finden – Ausbildung, Meisterprüfung, Beratung.</span>
+        <span class="src-url">handwerkskammer.de ↗</span>
+      </a>
+      <a class="src-card reveal" href="https://www.zdh.de/" target="_blank" rel="noopener noreferrer nofollow external">
+        <span class="src-name">🤝 ZDH</span>
+        <span class="src-desc">Zentralverband des Deutschen Handwerks – Dachverband &amp; Politik.</span>
+        <span class="src-url">zdh.de ↗</span>
+      </a>
+      <a class="src-card reveal" href="https://www.vde.com/de" target="_blank" rel="noopener noreferrer nofollow external">
+        <span class="src-name">⚡ VDE</span>
+        <span class="src-desc">Elektrotechnik-Normen &amp; Sicherheit (DIN-VDE-Bestimmungen).</span>
+        <span class="src-url">vde.com ↗</span>
+      </a>
+      <a class="src-card reveal" href="https://www.dguv.de/" target="_blank" rel="noopener noreferrer nofollow external">
+        <span class="src-name">🦺 DGUV</span>
+        <span class="src-desc">Gesetzliche Unfallversicherung – Arbeitsschutz &amp; Prävention.</span>
+        <span class="src-url">dguv.de ↗</span>
+      </a>
+    </div>
+    <p class="src-disc">Hinweis: Es handelt sich um externe Angebote Dritter. Für deren Inhalte ist ausschließlich der jeweilige Anbieter verantwortlich; es gilt unser <a href="impressum.html" style="color:var(--accent)">Haftungsausschluss für Links</a>. Wir verlinken bewusst nur die offiziellen Startseiten, damit die Verweise dauerhaft gültig und aktuell bleiben.</p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" class="section section--gray">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-label" data-i18n="nav.contact">Kontakt</span>
+        <h2 class="section-title" data-i18n="contact.title">Wir sind für dich da</h2>
+        <p data-i18n="contact.sub">Frage, Demo oder Hilfe bei der Einrichtung? Schreib uns – wir antworten innerhalb von 24 Stunden.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">✉️</div>
+            <div class="contact-item-text">
+              <strong>E-Mail</strong>
+              <span>info@meisterwissen.ai</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <strong data-i18n="contact.phone_label">Telefon &amp; WhatsApp</strong>
+              <span>+49 151 588 86 217</span>
+              <a href="https://wa.me/4915158886217" target="_blank" rel="noopener noreferrer" style="font-size:.82rem;color:#25D366;text-decoration:none;font-weight:600">📱 Auch per WhatsApp erreichbar</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <strong data-i18n="contact.address_label">Adresse</strong>
+              <span>Europaallee 3A, 76877 Offenbach an der Queich</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">⏰</div>
+            <div class="contact-item-text">
+              <strong data-i18n="contact.hours_label">Erreichbarkeit</strong>
+              <span data-i18n="contact.hours_val">Jederzeit für dich erreichbar – auch abends &amp; am Wochenende</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="form-card">
+          <h3 style="margin-bottom:8px;" data-i18n="form.title">Nachricht senden</h3>
+          <p style="font-size:0.9rem; margin-bottom:24px;" data-i18n="form.sub">Wir melden uns schnellstmöglich.</p>
+          <form id="contact-form" onsubmit="submitContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-name" data-i18n="form.fname">Vorname *</label>
+                <input type="text" id="cf-name" name="name" placeholder="Max" data-i18n-placeholder="form.fname_ph" required>
+              </div>
+              <div class="form-group">
+                <label for="cf-lastname" data-i18n="form.lname">Nachname *</label>
+                <input type="text" id="cf-lastname" name="lastname" placeholder="Mustermann" data-i18n-placeholder="form.lname_ph" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cf-email" data-i18n="form.email_label">E-Mail-Adresse *</label>
+              <input type="email" id="cf-email" name="email" placeholder="max@meinbetrieb.de" required>
+            </div>
+            <div class="form-group">
+              <label for="cf-phone" data-i18n="form.phone_label">Telefon (optional)</label>
+              <input type="tel" id="cf-phone" name="phone" placeholder="+49 89 ...">
+            </div>
+            <div class="form-group">
+              <label for="cf-subject" data-i18n="form.subject_label">Betreff *</label>
+              <select id="cf-subject" name="subject" required>
+                <option value="" data-i18n="form.subject_ph">Bitte wählen…</option>
+                <option data-i18n="form.sub_opt1">Frage zur Plattform</option>
+                <option data-i18n="form.sub_opt2">Demo anfragen</option>
+                <option data-i18n="form.sub_opt3">Technischer Support</option>
+                <option data-i18n="form.sub_opt4">Preisanfrage / Enterprise</option>
+                <option data-i18n="form.sub_opt5">Partnerschaft</option>
+                <option data-i18n="form.sub_opt6">Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cf-message" data-i18n="form.message_label">Nachricht *</label>
+              <textarea id="cf-message" name="message" rows="4" placeholder="Beschreibe dein Anliegen…" data-i18n-placeholder="form.message_ph" required></textarea>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:18px;">
+              <input type="checkbox" id="cf-privacy" name="privacy" required style="margin-top:3px;accent-color:var(--accent);">
+              <label for="cf-privacy" style="font-size:0.85rem;color:var(--gray-600);cursor:pointer;" data-i18n-html="form.privacy">
+                Ich habe die <a href="#privacy" style="color:var(--accent);">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. *
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" data-i18n="form.submit">Nachricht absenden →</button>
+            <div class="form-success" id="form-success" data-i18n="form.success">✓ Deine Nachricht wurde gesendet! Wir melden uns bald.</div>
+            <p class="form-note" data-i18n="form.note">* Pflichtfelder. Deine Daten werden nur zur Bearbeitung deiner Anfrage genutzt.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<section class="section section--dark">
+  <div class="container">
+    <div class="newsletter-inner">
+      <div class="newsletter-text reveal">
+        <span class="section-label">Newsletter</span>
+        <h2 data-i18n="nl.title">Bleib auf dem Laufenden</h2>
+        <p data-i18n="nl.sub">Neue Features, Handwerks-Tipps und Erfolgsgeschichten – direkt in dein Postfach. Kein Spam, jederzeit abbestellbar.</p>
+      </div>
+      <form class="newsletter-form reveal" onsubmit="submitNewsletter(event)">
+        <input type="email" placeholder="deine@email.de" data-i18n-placeholder="nl.placeholder" required aria-label="E-Mail für Newsletter">
+        <button type="submit" class="btn btn-primary" data-i18n="nl.btn">Anmelden</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo" style="margin-bottom:16px;">
+          <img src="meisterwissen-logo-web.svg" alt="meisterwissen.ai" style="height:52px;width:auto;">
+        </div>
+        <p data-i18n="footer.desc">Die KI-gestützte Knowledge-Management-Plattform für das deutsche Handwerk. Wissen sichern – Zukunft sichern.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">ig</a>
+          <a href="#" aria-label="YouTube">yt</a>
+          <a href="#" aria-label="Twitter/X">𝕏</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.col1">Produkt</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Preise</a></li>
+          <li><a href="#how-it-works" data-i18n="nav.hiw">So funktioniert's</a></li>
+          <li><a href="#quellen">Quellen</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.col2">Unternehmen</h4>
+        <ul>
+          <li><a href="#ueber-uns" data-i18n="nav.about">Über uns</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#" data-i18n="footer.press">Presse</a></li>
+          <li><a href="#" data-i18n="footer.career">Karriere</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Kontakt</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.col3">Rechtliches</h4>
+        <ul>
+          <li><a href="datenschutz.html" id="privacy" data-i18n="footer.privacy">Datenschutz</a></li>
+          <li><a href="impressum.html" data-i18n="footer.imprint">Impressum</a></li>
+          <li><a href="#">AGB</a></li>
+          <li><a href="#" data-i18n="footer.cookies">Cookie-Richtlinie</a></li>
+          <li><a href="#">DSGVO</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n-html="footer.bottom">© 2026 <span style="text-transform:lowercase">meisterwissen.ai</span> · Gegründet von Matthias Kunze · Made in Germany 🇩🇪</p>
+      <div class="footer-bottom-links">
+        <a href="datenschutz.html" data-i18n="footer.privacy">Datenschutz</a>
+        <a href="impressum.html" data-i18n="footer.imprint">Impressum</a>
+        <a href="#">AGB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== LOGIN / REGISTER MODAL ===== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div class="modal-header-logo">
+        <img src="meisterwissen-logo-web.svg" alt="meisterwissen.ai" style="height:36px;width:auto;">
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Schließen">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="tab-login" onclick="switchTab('login')" data-i18n="modal.login_tab">Anmelden</button>
+        <button class="modal-tab" id="tab-register" onclick="switchTab('register')" data-i18n="modal.register_tab">Früh-Zugang</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="panel-login">
+        <form onsubmit="submitAuth(event, 'login')">
+          <div class="modal-form-group">
+            <label for="login-email" data-i18n="modal.email_label">E-Mail-Adresse</label>
+            <input type="email" id="login-email" placeholder="max@meinbetrieb.de" required autocomplete="email">
+          </div>
+          <div class="modal-form-group">
+            <label for="login-password" data-i18n="modal.password_label">Passwort</label>
+            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+          <div class="modal-forgot"><a href="#" data-i18n="modal.forgot">Passwort vergessen?</a></div>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="modal.login_btn">Anmelden →</button>
+        </form>
+        <div class="modal-divider" data-i18n="modal.or">oder</div>
+        <div class="modal-social">
+          <button class="modal-social-btn" onclick="showToast(T[currentLang]['toast.google'])">🔵 Google</button>
+          <button class="modal-social-btn" onclick="showToast(T[currentLang]['toast.microsoft'])">🟦 Microsoft</button>
+        </div>
+        <p class="modal-footer-note" data-i18n-html="modal.no_account">Noch nicht dabei? <a href="#" onclick="switchTab('register')">Früh-Zugang sichern</a></p>
+      </div>
+
+      <!-- WAITLIST FORM -->
+      <div id="panel-register" style="display:none;">
+        <p style="font-size:0.85rem;color:var(--gray-600);margin-bottom:20px;line-height:1.5;" data-i18n="modal.waitlist_info">🚀 MeisterWissen.ai startet Q3 2026. Trag dich jetzt ein – du wirst als Erste/r benachrichtigt und erhältst exklusive Gründungskonditionen.</p>
+        <form onsubmit="submitAuth(event, 'register')">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div class="modal-form-group">
+              <label for="reg-firstname" data-i18n="modal.firstname_label">Vorname</label>
+              <input type="text" id="reg-firstname" placeholder="Max" required autocomplete="given-name">
+            </div>
+            <div class="modal-form-group">
+              <label for="reg-lastname" data-i18n="modal.lastname_label">Nachname</label>
+              <input type="text" id="reg-lastname" placeholder="Mustermann" autocomplete="family-name">
+            </div>
+          </div>
+          <div class="modal-form-group">
+            <label for="reg-company" data-i18n="modal.company_label">Betriebsname</label>
+            <input type="text" id="reg-company" placeholder="Muster Elektro GmbH" autocomplete="organization">
+          </div>
+          <div class="modal-form-group">
+            <label for="reg-email" data-i18n="modal.email_label">E-Mail-Adresse</label>
+            <input type="email" id="reg-email" placeholder="max@meinbetrieb.de" required autocomplete="email">
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;">
+            <input type="checkbox" id="reg-terms" required style="margin-top:3px;accent-color:var(--accent);">
+            <label for="reg-terms" style="font-size:0.8rem;color:var(--gray-600);cursor:pointer;" data-i18n-html="modal.terms">
+              Ich stimme der <a href="datenschutz.html" style="color:var(--accent);" target="_blank">Datenschutzerklärung</a> zu und möchte über den Launch informiert werden.
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="modal.register_btn">Früh-Zugang sichern →</button>
+        </form>
+        <p style="font-size:0.75rem;color:var(--gray-400);margin-top:12px;text-align:center;">Kein Spam. Nur Launch-Info. Jederzeit abmeldbar.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FESTER CHAT-BUTTON (immer sichtbar) ===== -->
+<style>
+  .mwc-fab{position:fixed;right:24px;bottom:24px;z-index:999;display:flex;align-items:center;gap:10px;
+    padding:14px 20px;border:none;border-radius:999px;cursor:pointer;
+    background:var(--accent,#c47a2b);color:#fff;font-weight:700;font-size:.95rem;
+    font-family:inherit;box-shadow:0 8px 24px rgba(196,122,43,.4);transition:transform .15s,box-shadow .15s}
+  .mwc-fab:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(196,122,43,.5)}
+  .mwc-fab .ic{font-size:1.25rem;line-height:1}
+  @media(max-width:560px){ .mwc-fab span.lbl{display:none} .mwc-fab{padding:16px;right:16px;bottom:16px} }
+</style>
+<button class="mwc-fab" onclick="openChat('guide')" aria-label="Chatbot öffnen" title="Chatbot öffnen">
+  <span class="ic">💬</span><span class="lbl">Chatbot öffnen</span>
+</button>
+
+<!-- ===== CHAT-OVERLAY (integrierte Chatbots) ===== -->
+<div class="mwc-overlay" id="mwc-overlay">
+  <div class="mwc-window" role="dialog" aria-modal="true">
+    <!-- Kopf -->
+    <div class="mwc-head">
+      <div class="mwc-emoji" id="mwc-emoji">🤖</div>
+      <div class="mwc-meta">
+        <h3 id="mwc-name">Chatbot</h3>
+        <p id="mwc-tag">meisterwissen.ai</p>
+      </div>
+      <button class="mwc-icon-btn" id="mwc-bericht" title="Berichtsheft erstellen" style="display:none">📓</button>
+      <button class="mwc-icon-btn" id="mwc-export" title="Als PDF zusammenfassen">📄</button>
+      <button class="mwc-icon-btn" id="mwc-gear" title="Wissen & Zugang">⚙</button>
+      <button class="mwc-icon-btn" id="mwc-close" title="Schließen">✕</button>
+    </div>
+
+    <!-- Einstellungen / Wissen (einklappbar) -->
+    <div class="mwc-settings" id="mwc-settings">
+      <div class="mwc-roles" id="mwc-roles">
+        <div class="mwc-roles-label">Rolle (Demo) – Rechte greifen live</div>
+        <div class="mwc-roles-btns">
+          <button type="button" class="mwc-role sel" data-role="inhaber">👑 Inhaber</button>
+          <button type="button" class="mwc-role" data-role="geselle">🔧 Geselle</button>
+          <button type="button" class="mwc-role" data-role="azubi">🎓 Azubi</button>
+        </div>
+        <div class="mwc-roles-rights" id="mwc-roles-rights"></div>
+      </div>
+      <div class="mwc-drop" id="mwc-drop">📎 Wissen hinzufügen – Dateien hierher ziehen oder klicken
+        <input type="file" id="mwc-file" multiple accept=".pdf,.docx,.txt,.md" style="display:none">
+      </div>
+      <div class="mwc-status" id="mwc-status"></div>
+      <div class="mwc-docs" id="mwc-docs"></div>
+    </div>
+
+    <!-- Chat-Verlauf -->
+    <div class="mwc-msgs" id="mwc-msgs"></div>
+
+    <!-- Eingabe -->
+    <div class="mwc-composer">
+      <div class="mwc-composer-row">
+        <textarea id="mwc-input" rows="1" placeholder="Stell deine Frage…"></textarea>
+        <button class="mwc-mic" id="mwc-mic" title="Spracheingabe">🎤</button>
+        <button class="mwc-send" id="mwc-send" title="Senden">➤</button>
+      </div>
+      <p class="mwc-note">Antworten werden von KI erzeugt und können Fehler enthalten. Wichtiges bitte prüfen.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHATBOT ERSTELLEN ===== -->
+<div class="mwc-overlay" id="mwc-create-overlay">
+  <div class="mwc-window" role="dialog" aria-modal="true" style="height:auto;max-height:90vh">
+    <div class="mwc-head">
+      <div class="mwc-emoji">➕</div>
+      <div class="mwc-meta"><h3>Neuen Chatbot erstellen</h3><p>In wenigen Schritten startklar</p></div>
+      <button class="mwc-icon-btn" id="mwc-create-close" title="Schließen">✕</button>
+    </div>
+    <div class="mwc-create">
+      <p class="lead">Gib deinem Chatbot einen Namen und eine Aufgabe. Wissen kannst du danach direkt hochladen.</p>
+
+      <label>Symbol</label>
+      <div class="emoji-row" id="mwc-emoji-row">
+        <button type="button" class="emoji-pick sel">🤖</button>
+        <button type="button" class="emoji-pick">🔧</button>
+        <button type="button" class="emoji-pick">📋</button>
+        <button type="button" class="emoji-pick">🏗️</button>
+        <button type="button" class="emoji-pick">🎓</button>
+        <button type="button" class="emoji-pick">📞</button>
+        <button type="button" class="emoji-pick">🚚</button>
+        <button type="button" class="emoji-pick">💡</button>
+      </div>
+
+      <label for="mwc-c-name">Name *</label>
+      <input type="text" id="mwc-c-name" placeholder="z. B. Wartungs-Assistent">
+
+      <label for="mwc-c-tag">Kurzbeschreibung</label>
+      <input type="text" id="mwc-c-tag" placeholder="z. B. Hilfe bei Wartung & Service">
+
+      <label for="mwc-c-role">Aufgabe des Chatbots *</label>
+      <textarea id="mwc-c-role" rows="3" placeholder="z. B. Du hilfst Mitarbeitern bei Wartungsfragen: Intervalle, Ersatzteile, typische Probleme und Lösungen."></textarea>
+
+      <button class="btn btn-primary btn-full" id="mwc-c-submit" style="margin-top:20px">Chatbot erstellen →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast" role="alert" aria-live="polite"></div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Zurück nach oben">↑</button>
+
+<!-- ===== COOKIE BANNER ===== -->
+<div id="cookie-banner" role="banner" aria-label="Cookie-Einstellungen">
+  <p data-i18n-html="cookie.text">🍪 Wir nutzen Cookies, um dir die beste Erfahrung zu bieten. <a href="#">Mehr erfahren</a></p>
+  <div class="cookie-actions">
+    <button class="btn btn-outline-white btn-sm" onclick="dismissCookie(false)" data-i18n="cookie.essential">Nur notwendige</button>
+    <button class="btn btn-primary btn-sm" onclick="dismissCookie(true)" data-i18n="cookie.accept_all">Alle akzeptieren</button>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // ===== I18N TRANSLATIONS =====
+  const T = {
+    de: {
+      // NAV
+      'nav.hiw': "So funktioniert's", 'nav.pricing': 'Preise', 'nav.about': 'Über uns',
+      'nav.contact': 'Kontakt', 'nav.login': 'Anmelden', 'nav.start': 'Früh-Zugang',
+      'nav.menu_aria': 'Menü öffnen',
+      // HERO
+      'hero.badge': 'Jetzt im Beta-Zugang',
+      'hero.title': 'Das Wissen der<br><em>Meister.</em> Digital.',
+      'hero.sub': 'Sichere das Wissen deiner besten Leute – und finde jede Antwort in Sekunden. Die KI-Plattform fürs deutsche Handwerk.',
+      'hero.cta1': 'Jetzt kostenlos testen', 'hero.cta2': 'Wie es funktioniert ↓',
+      'hero.stat1_label': 'Beta-Nutzer', 'hero.stat2_val': '12 Branchen', 'hero.stat2_label': 'im Handwerk', 'hero.stat3_label': 'Bewertung',
+      'hero.card_sub': 'Dein digitales Handwerks-Gehirn',
+      'hero.card_feat1': 'Handwerk-spezifisches Wissen', 'hero.card_feat2': 'KI-Assistent rund um die Uhr', 'hero.card_feat3': 'Team-Wissen zentral speichern',
+      // TRUST
+      'trust.item1': '🏆 Ausgezeichnet von HWK München', 'trust.item2': '🔒 DSGVO-konform & in Deutschland gehostet',
+      'trust.item3': '⚡ Keine IT-Kenntnisse nötig', 'trust.item4': '🤝 Für alle Handwerksberufe',
+      // FEATURES
+      'feat.title': 'Alles, was dein Betrieb braucht', 'feat.sub': 'Eine Plattform – vom digitalen Wissensspeicher bis zum KI-Assistenten.',
+      'feat1.title': 'KI-Wissensassistent', 'feat1.text': 'Frag in normaler Sprache – und bekomm sofort die richtige Antwort aus deinem Betriebs-Wissen.',
+      'feat2.title': 'Wissensdatenbank', 'feat2.text': 'Arbeitsanweisungen, Checklisten und Lösungen strukturiert gespeichert – immer griffbereit.',
+      'feat3.title': 'Team-Wissen teilen', 'feat3.text': 'Das Know-how des ganzen Teams gesichert und für jeden zugänglich.',
+      'feat4.title': 'Mobil & Offline', 'feat4.text': 'Läuft auf jedem Gerät – auch ohne Empfang im Keller oder auf der Baustelle.',
+      'feat5.title': 'Integrationen', 'feat5.text': 'Verbindet sich mit deiner Software – Lexware, Datev, sevDesk und mehr.',
+      'feat6.title': 'Analyse & Berichte', 'feat6.text': 'Sieh, was am meisten gesucht wird und wo noch Wissen fehlt.',
+      'feat7.title': 'DSGVO & Sicherheit', 'feat7.text': 'Verschlüsselt auf deutschen Servern. Voll DSGVO-konform.',
+      'feat8.title': 'Ausbildung & Onboarding', 'feat8.text': 'Azubis und neue Leute lernen schneller – mit Lernpfaden aus echtem Betriebs-Wissen.',
+      // CHATBOTS
+      'chat.label': 'Anwendungsfälle', 'chat.title': 'Ein Chatbot für jede Aufgabe im Betrieb',
+      'chat.sub': 'Aus deinem Wissen werden spezialisierte Assistenten – für jeden Bereich der passende. Karte anklicken, loslegen.',
+      'chat.open': 'Öffnen →', 'chat.create': 'Erstellen →',
+      'chat1.title': 'Onboarding', 'chat1.text': 'Neue Mitarbeiter arbeiten sich selbst ein – Fragen zu Abläufen, Werkzeugen und Betriebsregeln, beantwortet ab dem ersten Tag.',
+      'chat2.title': 'Azubi-Wissen', 'chat2.text': 'Erklärt Fachbegriffe, Arbeitsschritte und Prüfungsthemen auf Azubi-Niveau – rund um die Uhr und ohne Hemmschwelle.',
+      'chat3.title': 'Projektwissen', 'chat3.text': 'Alle Infos, Pläne und Entscheidungen einer Baustelle an einem Ort – jeder im Team bekommt sofort Auskunft zum Stand.',
+      'chat4.title': 'Fachwissen', 'chat4.text': 'Fehlerbilder, Normen, Hersteller-Infos und bewährte Lösungen für dein Gewerk – das Expertenwissen deines Betriebs, sofort abrufbar.',
+      'chat5.title': 'Dein eigener Chatbot', 'chat5.text': 'Wartung, Kundenservice, Materiallager – erstelle in Minuten einen eigenen Chatbot für jeden Anwendungsfall im Betrieb.',
+      // HOW IT WORKS
+      'hiw.label': "So funktioniert's", 'hiw.title': 'In 3 Schritten zur Wissensplattform',
+      'hiw.sub': 'Kein technisches Vorwissen nötig. Du bist in weniger als 30 Minuten startklar.',
+      'hiw.step1.title': 'Betrieb anlegen & Team einladen', 'hiw.step1.text': 'Registriere deinen Betrieb kostenlos und lade Mitarbeiter mit wenigen Klicks ein. Jeder bekommt seinen eigenen Zugang mit den richtigen Rechten.',
+      'hiw.step2.title': 'Wissen erfassen & strukturieren', 'hiw.step2.text': 'Tippe Wissen ein, lade Dokumente hoch oder diktiere per Sprache. Die KI hilft dir beim Strukturieren und Kategorisieren automatisch.',
+      'hiw.step3.title': 'Jederzeit abrufen & nutzen', 'hiw.step3.text': 'Stell eine Frage – per Text oder Sprache – und bekomme sofort die passende Antwort aus deiner eigenen Wissensdatenbank. Auf jedem Gerät.',
+      // PRICING
+      'price.label': 'Preise', 'price.title': 'Einfache, faire Preise', 'price.period': '/ Monat',
+      'price.sub': 'Geplante Preise ab Launch Q3 2026. Jetzt kostenlos Früh-Zugang sichern – kein Kleingedrucktes.',
+      'price.note': 'Alle Preise zzgl. MwSt. · Monatlich kündbar · Keine Einrichtungsgebühr · Geplanter Launch Q3 2026',
+      'price.cta_early': 'Früh-Zugang anmelden',
+      'starter.desc': 'Perfekt zum Ausprobieren. Für Einzelpersonen und kleine Teams.',
+      'starter.f1': 'Bis zu 2 Nutzer', 'starter.f2': '50 Wissenseinträge', 'starter.f3': 'KI-Assistent (10 Anfragen/Tag)',
+      'starter.f4': 'Browser (mobil nutzbar)', 'starter.f5': 'Team-Features', 'starter.f6': 'Integrationen', 'starter.f7': 'Berichte & Analyse',
+      'meister.badge': 'Beliebteste Wahl', 'meister.desc': 'Für wachsende Betriebe mit Team. Alles was du brauchst.',
+      'meister.f1': 'Bis zu 15 Nutzer', 'meister.f2': 'Unbegrenzte Einträge', 'meister.f3': 'KI-Assistent (unbegrenzt)',
+      'meister.f4': 'Alle Team-Features', 'meister.f5': '3 Integrationen', 'meister.f6': 'Berichte & Analyse', 'meister.f7': 'Prioritäts-Support',
+      'meister.btn': 'Früh-Zugang anmelden',
+      'betrieb.name': 'Meister', 'betrieb.desc': 'Für größere Betriebe mit besonderen Anforderungen.',
+      'betrieb.f1': 'Unbegrenzte Nutzer', 'betrieb.f2': 'Unbegrenzte Einträge', 'betrieb.f3': 'KI-Assistent (unbegrenzt)',
+      'betrieb.f4': 'Alle Team-Features', 'betrieb.f5': 'Alle Integrationen', 'betrieb.f6': 'Erweiterte Berichte', 'betrieb.f7': 'Persönlicher Onboarding-Coach',
+      'betrieb.btn': 'Kontakt aufnehmen',
+      // TESTIMONIALS
+      'testi.label': 'Kundenstimmen', 'testi.title': 'Was Handwerker sagen',
+      'testi.sub': 'Echte Erfahrungen von Betrieben, die MeisterWissen.ai bereits nutzen.',
+      'testi1.text': '"Früher haben wir Wissen im Kopf getragen oder auf Zetteln. Jetzt hat jeder Mitarbeiter alles auf dem Handy. Die KI findet in Sekunden, was früher Stunden gesucht hat."',
+      'testi1.role': 'Elektroinstallateur, Kern Elektro GmbH',
+      'testi2.text': '"Meine Azubis lernen jetzt dreimal schneller. Das Betriebs-Wissen ist endlich dokumentiert und wir verlieren kein Know-how mehr wenn jemand den Betrieb verlässt."',
+      'testi2.role': 'Meisterin, SHK-Betrieb Baum',
+      'testi3.text': '"Die Integration in unsere Handwerkersoftware war einfach. Der Support war super. Absolute Empfehlung für jeden Betrieb der zukunftsfähig bleiben will."',
+      'testi3.role': 'Tischlermeister, Wolf Holzmanufaktur',
+      // ABOUT
+      'about.stat1_val': 'Jun <em>\'26</em>', 'about.stat1_label': 'Launch 🚀',
+      'about.stat2_label': 'Ziel in 5 Jahren', 'about.stat3_label': 'Entwicklungsansatz',
+      'about.title': 'Wir bewahren das <span style="color:var(--accent)">Wissen</span>, das das Handwerk trägt',
+      'about.lead': 'Dem Handwerk gehen die Fachkräfte aus – und mit jeder Generation, die in Rente geht, verschwindet jahrzehntelange Erfahrung. Geht ein Meister, geht oft das halbe Betriebs-Wissen mit ihm: unbezahlbar, und viel zu schnell verloren.',
+      'about.body': 'Das ist das Problem, das wir lösen. <strong>Unsere Mission:</strong> das <span style="color:var(--accent)">Erfahrungswissen</span> des Handwerks sichern, bevor es verloren geht – digital, strukturiert und für jeden im Betrieb abrufbar. So bleibt Können erhalten, lernen Azubis schneller und bleiben Betriebe handlungsfähig, auch wenn erfahrene Leute gehen.',
+      'about.founder_by': 'Gegründet von Matthias Kunze', 'about.founder_title': 'damit Handwerkswissen nicht verloren geht.',
+      'about.quote': '„Wenn ein Meister in Rente geht, darf sein Wissen nicht mit ihm verschwinden. Wir geben dem Handwerk ein <span style="color:var(--accent)">Gedächtnis</span> – damit Erfahrung dort bleibt, wo sie gebraucht wird."',
+      'about.val1_title': 'Aus der Praxis', 'about.val1_text': 'Wir denken in Betrieben, nicht in Powerpoints. Jede Funktion entsteht aus echten Anforderungen des Handwerks-Alltags.',
+      'about.val2_text': 'Technologie, die sich dem Handwerk anpasst – nicht umgekehrt. Einfach, schnell, zuverlässig auf jedem Gerät.',
+      'about.val3_text': 'DSGVO-konform, EU-Hosting über Cloudflare, KI über Mistral AI (Frankreich, EU). Dein Versprechen an jeden Betrieb.',
+      // FAQ
+      'faq.title': 'Häufige Fragen', 'faq.sub': 'Du hast eine Frage, die hier nicht steht? Schreib uns einfach.',
+      'faq1.q': 'Brauche ich technische Vorkenntnisse?', 'faq1.a': 'Nein. MeisterWissen.ai ist so einfach wie WhatsApp. Du brauchst kein IT-Wissen – wenn du ein Smartphone bedienen kannst, kannst du auch MeisterWissen.ai nutzen. Wir begleiten dich beim Start.',
+      'faq2.q': 'Ist mein Wissen sicher und privat?', 'faq2.a': 'Ja, absolut. Alle Daten werden Ende-zu-Ende verschlüsselt und ausschließlich auf deutschen Servern gespeichert. Wir haben keinerlei Zugriff auf dein Betriebs-Wissen. Vollständig DSGVO-konform.',
+      'faq3.q': 'Kann ich jederzeit kündigen?', 'faq3.a': 'Ja. Du kannst jederzeit mit einer Frist von einem Tag zum Monatsende kündigen. Keine Mindestlaufzeit, keine Kündigungsgebühren. Deine Daten kannst du vorher vollständig exportieren.',
+      'faq4.q': 'Wie lange dauert die Einrichtung?', 'faq4.a': 'Die Grundeinrichtung dauert etwa 20 Minuten. Du legst deinen Betrieb an, lädst Mitarbeiter ein und kannst sofort mit dem Erfassen von Wissen beginnen. Für einen Betrieb mit 10+ Mitarbeitern bieten wir auch kostenloses Onboarding an.',
+      'faq5.q': 'Welche Handwerksberufe werden unterstützt?', 'faq5.a': 'Alle! MeisterWissen.ai ist nicht branchenspezifisch eingeschränkt. Ob Elektriker, Sanitär & Heizung, Tischler, Maler, Maurer, KFZ-Mechatroniker oder Friseur – die Plattform passt sich deinem Betrieb an.',
+      'faq6.q': 'Gibt es eine App für Smartphones?', 'faq6.a': 'Ja, es gibt eine native App für iOS und Android. Die App funktioniert auch offline – wichtig auf Baustellen ohne guten Empfang. Alles synchronisiert sich automatisch sobald wieder eine Verbindung besteht.',
+      // CONTACT
+      'contact.title': 'Wir sind für dich da', 'contact.sub': 'Frage, Demo oder Hilfe bei der Einrichtung? Schreib uns – wir antworten innerhalb von 24 Stunden.',
+      'contact.phone_label': 'Telefon & WhatsApp', 'contact.address_label': 'Adresse', 'contact.hours_label': 'Erreichbarkeit', 'contact.hours_val': 'Jederzeit für dich erreichbar – auch abends & am Wochenende',
+      'form.title': 'Nachricht senden', 'form.sub': 'Wir melden uns schnellstmöglich.',
+      'form.fname': 'Vorname *', 'form.lname': 'Nachname *', 'form.fname_ph': 'Max', 'form.lname_ph': 'Mustermann',
+      'form.email_label': 'E-Mail-Adresse *', 'form.phone_label': 'Telefon (optional)',
+      'form.subject_label': 'Betreff *', 'form.subject_ph': 'Bitte wählen…',
+      'form.sub_opt1': 'Frage zur Plattform', 'form.sub_opt2': 'Demo anfragen', 'form.sub_opt3': 'Technischer Support',
+      'form.sub_opt4': 'Preisanfrage / Enterprise', 'form.sub_opt5': 'Partnerschaft', 'form.sub_opt6': 'Sonstiges',
+      'form.message_label': 'Nachricht *', 'form.message_ph': 'Beschreibe dein Anliegen…',
+      'form.privacy': 'Ich habe die <a href="#privacy" style="color:var(--accent);">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. *',
+      'form.submit': 'Nachricht absenden →', 'form.success': '✓ Deine Nachricht wurde gesendet! Wir melden uns bald.',
+      'form.note': '* Pflichtfelder. Deine Daten werden nur zur Bearbeitung deiner Anfrage genutzt.',
+      // NEWSLETTER
+      'nl.title': 'Bleib auf dem Laufenden', 'nl.sub': 'Neue Features, Handwerks-Tipps und Erfolgsgeschichten – direkt in dein Postfach. Kein Spam, jederzeit abbestellbar.',
+      'nl.placeholder': 'deine@email.de', 'nl.btn': 'Anmelden',
+      // FOOTER
+      'footer.desc': 'Die KI-gestützte Knowledge-Management-Plattform für das deutsche Handwerk. Wissen sichern – Zukunft sichern.',
+      'footer.col1': 'Produkt', 'footer.col2': 'Unternehmen', 'footer.col3': 'Rechtliches',
+      'footer.press': 'Presse', 'footer.career': 'Karriere', 'footer.privacy': 'Datenschutz',
+      'footer.imprint': 'Impressum', 'footer.cookies': 'Cookie-Richtlinie',
+      'footer.bottom': '© 2026 <span style="text-transform:lowercase">meisterwissen.ai</span> · Gegründet von Matthias Kunze · Made in Germany 🇩🇪',
+      // MODAL
+      'modal.login_tab': 'Anmelden', 'modal.register_tab': 'Früh-Zugang',
+      'modal.email_label': 'E-Mail-Adresse', 'modal.password_label': 'Passwort',
+      'modal.forgot': 'Passwort vergessen?', 'modal.login_btn': 'Anmelden →',
+      'modal.or': 'oder',
+      'modal.no_account': "Noch nicht dabei? <a href=\"#\" onclick=\"switchTab('register')\">Früh-Zugang sichern</a>",
+      'modal.firstname_label': 'Vorname', 'modal.lastname_label': 'Nachname (optional)', 'modal.company_label': 'Betriebsname (optional)',
+      'modal.password_label2': 'Passwort (min. 8 Zeichen)',
+      'modal.waitlist_info': '🚀 MeisterWissen.ai startet Q3 2026. Trag dich jetzt ein – du wirst als Erste/r benachrichtigt und erhältst exklusive Gründungskonditionen.',
+      'modal.terms': 'Ich stimme der <a href="datenschutz.html" style="color:var(--accent);" target="_blank">Datenschutzerklärung</a> zu und möchte über den Launch informiert werden.',
+      'modal.register_btn': 'Früh-Zugang sichern →',
+      'modal.has_account': "Bereits registriert? <a href=\"#\" onclick=\"switchTab('login')\">Jetzt anmelden</a>",
+      // COOKIE
+      'cookie.text': '🍪 Wir nutzen Cookies, um dir die beste Erfahrung zu bieten. <a href="#">Mehr erfahren</a>',
+      'cookie.essential': 'Nur notwendige', 'cookie.accept_all': 'Alle akzeptieren',
+      // TOASTS
+      'toast.google': 'Google-Login kommt bald!', 'toast.microsoft': 'Microsoft-Login kommt bald!',
+      'toast.login': '✓ Willkommen zurück! Demo-Login erfolgreich.',
+      'toast.register': '✓ Danke! Wir melden uns sobald MeisterWissen.ai startet.',
+      'toast.contact': '✓ Nachricht gesendet! Wir melden uns bald.',
+      'toast.newsletter': '✓ Erfolgreich angemeldet! Check dein Postfach.',
+      'toast.cookie_all': '✓ Alle Cookies akzeptiert.', 'toast.cookie_essential': '✓ Nur notwendige Cookies aktiviert.',
+    },
+    en: {
+      // NAV
+      'nav.hiw': 'How it works', 'nav.pricing': 'Pricing', 'nav.about': 'About us',
+      'nav.contact': 'Contact', 'nav.login': 'Log in', 'nav.start': 'Early access',
+      'nav.menu_aria': 'Open menu',
+      // HERO
+      'hero.badge': 'Now in Early Access',
+      'hero.title': 'Master Knowledge.<br><em>Made Digital.</em>',
+      'hero.sub': 'Stop letting expertise walk out the door. Capture your team\'s know-how and surface the right answer in seconds — the AI platform built for skilled trades.',
+      'hero.cta1': 'Start for free', 'hero.cta2': 'See how it works ↓',
+      'hero.stat1_label': 'Early adopters', 'hero.stat2_val': '12 Trades', 'hero.stat2_label': 'supported', 'hero.stat3_label': 'Rating',
+      'hero.card_sub': 'Your trades knowledge, always on call',
+      'hero.card_feat1': 'Trade-specific knowledge base', 'hero.card_feat2': 'AI assistant, 24/7', 'hero.card_feat3': 'Team know-how in one place',
+      // TRUST
+      'trust.item1': '🏆 Recognised by HWK Munich', 'trust.item2': '🔒 GDPR-compliant · Hosted in Germany',
+      'trust.item3': '⚡ No tech skills needed', 'trust.item4': '🤝 Works for every trade',
+      // FEATURES
+      'feat.title': 'Everything your business needs', 'feat.sub': 'One platform — knowledge base, AI assistant, team hub.',
+      'feat1.title': 'AI Knowledge Assistant', 'feat1.text': 'Ask anything in plain language and get the right answer straight from your own knowledge base — instantly.',
+      'feat2.title': 'Knowledge Base', 'feat2.text': 'SOPs, checklists, fixes — all structured and searchable. No more hunting through folders or asking around.',
+      'feat3.title': 'Shared Team Knowledge', 'feat3.text': "Your whole team\'s expertise in one place — so nothing walks out the door when someone leaves.",
+      'feat4.title': 'Mobile & Offline', 'feat4.text': 'Works on any device, with or without signal — basement, job site, wherever the work is.',
+      'feat5.title': 'Integrations', 'feat5.text': 'Plugs into the software you already use — Lexware, Datev, sevDesk and more.',
+      'feat6.title': 'Analytics & Reports', 'feat6.text': 'See what your team searches for most — and spot the knowledge gaps before they become problems.',
+      'feat7.title': 'GDPR & Security', 'feat7.text': 'Encrypted on German servers. Fully GDPR-compliant. Your data stays yours.',
+      'feat8.title': 'Training & Onboarding', 'feat8.text': 'New hires and apprentices get up to speed faster with learning paths built from real in-house knowledge.',
+      // CHATBOTS
+      'chat.label': 'Use Cases', 'chat.title': 'The Right Assistant for Every Corner of Your Business',
+      'chat.sub': 'Turn your knowledge into specialised chatbots — one for each team, task or topic. Click any card to explore.',
+      'chat.open': 'Open →', 'chat.create': 'Build one →',
+      'chat1.title': 'Onboarding', 'chat1.text': 'New starters get answers to process, tool and company questions from day one — no hand-holding required.',
+      'chat2.title': 'Apprentice Hub', 'chat2.text': 'Technical terms, step-by-step guides and exam prep — explained at the right level, any time, no awkward questions.',
+      'chat3.title': 'Project Knowledge', 'chat3.text': 'Every plan, decision and update for a job site in one place — the whole crew stays in the loop instantly.',
+      'chat4.title': 'Trade Expertise', 'chat4.text': 'Fault codes, standards, manufacturer specs and battle-tested fixes for your trade — your expertise, on demand.',
+      'chat5.title': 'Build Your Own', 'chat5.text': 'Maintenance, customer service, stock — spin up a custom chatbot for any workflow in minutes.',
+      // HOW IT WORKS
+      'hiw.label': 'How it works', 'hiw.title': 'Up and running in 3 steps',
+      'hiw.sub': 'No IT department needed. You\'ll be live in under 30 minutes.',
+      'hiw.step1.title': 'Set up & invite your team', 'hiw.step1.text': 'Create your business profile and invite your crew with a few clicks. Everyone gets their own login with the right access level.',
+      'hiw.step2.title': 'Add your knowledge', 'hiw.step2.text': 'Type it in, upload a document or just speak — the AI handles the structuring and categorising for you.',
+      'hiw.step3.title': 'Ask, find, use — anywhere', 'hiw.step3.text': 'Ask by text or voice and get the right answer from your own knowledge base, on any device, any time.',
+      // PRICING
+      'price.label': 'Pricing', 'price.title': 'Simple, Fair Pricing', 'price.period': '/ month',
+      'price.sub': 'Planned pricing from launch Q3 2026. Secure your free early access now — no fine print.',
+      'price.note': 'All prices excl. VAT · Cancel monthly · No setup fee · Planned launch Q3 2026',
+      'price.cta_early': 'Sign up for early access',
+      'starter.desc': 'Perfect for trying it out. For individuals and small teams.',
+      'starter.f1': 'Up to 2 users', 'starter.f2': '50 knowledge entries', 'starter.f3': 'AI assistant (10 requests/day)',
+      'starter.f4': 'Browser (mobile-friendly)', 'starter.f5': 'Team features', 'starter.f6': 'Integrations', 'starter.f7': 'Reports & Analytics',
+      'meister.badge': 'Most popular', 'meister.desc': 'For growing businesses with a team. Everything you need.',
+      'meister.f1': 'Up to 15 users', 'meister.f2': 'Unlimited entries', 'meister.f3': 'AI assistant (unlimited)',
+      'meister.f4': 'All team features', 'meister.f5': '3 integrations', 'meister.f6': 'Reports & Analytics', 'meister.f7': 'Priority support',
+      'meister.btn': 'Sign up for early access',
+      'betrieb.name': 'Meister', 'betrieb.desc': 'For larger businesses with special requirements.',
+      'betrieb.f1': 'Unlimited users', 'betrieb.f2': 'Unlimited entries', 'betrieb.f3': 'AI assistant (unlimited)',
+      'betrieb.f4': 'All team features', 'betrieb.f5': 'All integrations', 'betrieb.f6': 'Advanced reports', 'betrieb.f7': 'Personal onboarding coach',
+      'betrieb.btn': 'Contact us',
+      // TESTIMONIALS
+      'testi.label': 'Customer Reviews', 'testi.title': 'What Tradespeople Say',
+      'testi.sub': 'Real experiences from businesses already using MeisterWissen.ai.',
+      'testi1.text': '"We used to carry knowledge in our heads or on notes. Now every employee has everything on their phone. The AI finds in seconds what used to take hours."',
+      'testi1.role': 'Electrician, Kern Elektro GmbH',
+      'testi2.text': '"My apprentices are picking things up three times faster. The know-how is finally written down, and we\'re not losing it anymore when someone moves on."',
+      'testi2.role': 'Master Craftswoman, SHK-Betrieb Baum',
+      'testi3.text': '"Connecting it to our trade software was painless and the support team was brilliant. Genuinely recommended for any business that wants to stay ahead."',
+      'testi3.role': 'Master Carpenter, Wolf Holzmanufaktur',
+      // ABOUT
+      'about.stat1_val': 'Jun <em>\'26</em>', 'about.stat1_label': 'Launch 🚀',
+      'about.stat2_label': '5-year target', 'about.stat3_label': 'development approach',
+      'about.title': 'We protect the <span style="color:var(--accent)">knowledge</span> that keeps the trades alive',
+      'about.lead': 'The trades are running out of skilled workers — and with every generation that retires, decades of hard-won experience disappear. When a master leaves, half the business knowledge often walks out with them: priceless, and lost far too quickly.',
+      'about.body': 'That is the problem we solve. <strong>Our mission:</strong> capture the trades\' <span style="color:var(--accent)">experiential knowledge</span> before it is lost — digital, structured and available to everyone in the business. So skills are preserved, apprentices learn faster, and businesses stay capable even when experienced people leave.',
+      'about.founder_by': 'Founded by Matthias Kunze', 'about.founder_title': 'so that craft knowledge is never lost.',
+      'about.quote': '"When a master retires, their knowledge must not disappear with them. We give the trades a <span style="color:var(--accent)">memory</span> — so experience stays where it is needed."',
+      'about.val1_title': 'Built for the real world', 'about.val1_text': 'We think in workshops and job sites, not slide decks. Every feature comes from a real need we heard from real tradespeople.',
+      'about.val2_text': 'Technology that works the way tradespeople do — not the other way round. Fast, simple, reliable on every device.',
+      'about.val3_text': 'GDPR-compliant, EU hosting via Cloudflare, AI via Mistral AI (France, EU). Your data stays in the EU — always.',
+      // FAQ
+      'faq.title': 'Common questions', 'faq.sub': 'Something not covered here? Drop us a line.',
+      'faq1.q': 'Do I need to be tech-savvy?', 'faq1.a': "Not at all. If you can use WhatsApp, you can use MeisterWissen.ai. No IT knowledge needed — and we'll walk you through everything when you get started.",
+      'faq2.q': 'Is my data safe and private?', 'faq2.a': 'Completely. Everything is end-to-end encrypted and stored exclusively on German servers. We never see your business knowledge. Fully GDPR-compliant.',
+      'faq3.q': 'Can I cancel whenever I like?', 'faq3.a': "Yes — cancel any time with one day's notice. No lock-in, no exit fees. You can export all your data first.",
+      'faq4.q': 'How quickly can I get started?', 'faq4.a': 'You can be fully set up in about 20 minutes — business profile, team invites, first entries done. For larger teams (10+) we offer a free onboarding call.',
+      'faq5.q': 'Which trades does it support?', 'faq5.a': "All of them. The platform isn't tied to any specific trade — whether you're an electrician, plumber, carpenter, painter, mechanic or hairdresser, it adapts to how you work.",
+      'faq6.q': 'Is there a mobile app?', 'faq6.a': 'Yes, native apps for iOS and Android. It works offline too — handy when signal is patchy on site. Everything syncs the moment you\'re back online.',
+      // CONTACT
+      'contact.title': 'Talk to us', 'contact.sub': 'Got a question, want a demo, or need a hand setting up? We reply within 24 hours.',
+      'contact.phone_label': 'Phone & WhatsApp', 'contact.address_label': 'Address', 'contact.hours_label': 'Availability', 'contact.hours_val': 'Always here for you – evenings & weekends too',
+      'form.title': 'Send a message', 'form.sub': "We'll get back to you as soon as possible.",
+      'form.fname': 'First name *', 'form.lname': 'Last name *', 'form.fname_ph': 'John', 'form.lname_ph': 'Smith',
+      'form.email_label': 'Email address *', 'form.phone_label': 'Phone (optional)',
+      'form.subject_label': 'Subject *', 'form.subject_ph': 'Please select…',
+      'form.sub_opt1': 'Question about the platform', 'form.sub_opt2': 'Request a demo', 'form.sub_opt3': 'Technical support',
+      'form.sub_opt4': 'Pricing / Enterprise', 'form.sub_opt5': 'Partnership', 'form.sub_opt6': 'Other',
+      'form.message_label': 'Message *', 'form.message_ph': 'Describe your request…',
+      'form.privacy': 'I have read the <a href="#privacy" style="color:var(--accent);">Privacy Policy</a> and consent to the processing of my data. *',
+      'form.submit': 'Send message →', 'form.success': "✓ Your message has been sent! We'll be in touch soon.",
+      'form.note': '* Required fields. Your data is used only to process your request.',
+      // NEWSLETTER
+      'nl.title': 'Stay in the loop', 'nl.sub': 'New features, trade tips and success stories — straight to your inbox. No fluff, no spam, cancel any time.',
+      'nl.placeholder': 'your@email.com', 'nl.btn': 'Subscribe',
+      // FOOTER
+      'footer.desc': 'The AI-powered knowledge platform for skilled trades. Preserve expertise. Build the future.',
+      'footer.col1': 'Product', 'footer.col2': 'Company', 'footer.col3': 'Legal',
+      'footer.press': 'Press', 'footer.career': 'Careers', 'footer.privacy': 'Privacy',
+      'footer.imprint': 'Imprint', 'footer.cookies': 'Cookie Policy',
+      'footer.bottom': '© 2026 <span style="text-transform:lowercase">meisterwissen.ai</span> · Founded by Matthias Kunze · Made in Germany 🇩🇪',
+      // MODAL
+      'modal.login_tab': 'Log in', 'modal.register_tab': 'Early access',
+      'modal.email_label': 'Email address', 'modal.password_label': 'Password',
+      'modal.forgot': 'Forgot password?', 'modal.login_btn': 'Log in →',
+      'modal.or': 'or',
+      'modal.no_account': "Not signed up yet? <a href=\"#\" onclick=\"switchTab('register')\">Secure early access</a>",
+      'modal.firstname_label': 'First name', 'modal.lastname_label': 'Last name (optional)', 'modal.company_label': 'Business name (optional)',
+      'modal.password_label2': 'Password (min. 8 chars)',
+      'modal.waitlist_info': '🚀 MeisterWissen.ai launches Q3 2026. Sign up now — be first to know and get exclusive founding member pricing.',
+      'modal.terms': 'I agree to the <a href="datenschutz.html" style="color:var(--accent);" target="_blank">Privacy Policy</a> and want to be notified at launch.',
+      'modal.register_btn': 'Secure early access →',
+      'modal.has_account': "Already registered? <a href=\"#\" onclick=\"switchTab('login')\">Log in now</a>",
+      // COOKIE
+      'cookie.text': '🍪 We use cookies to give you the best experience. <a href="#">Learn more</a>',
+      'cookie.essential': 'Essential only', 'cookie.accept_all': 'Accept all',
+      // TOASTS
+      'toast.google': 'Google login coming soon!', 'toast.microsoft': 'Microsoft login coming soon!',
+      'toast.login': '✓ Welcome back! Demo login successful.',
+      'toast.register': "✓ Thank you! We'll reach out as soon as MeisterWissen.ai launches.",
+      'toast.contact': "✓ Message sent! We'll be in touch soon.",
+      'toast.newsletter': '✓ Successfully subscribed! Check your inbox.',
+      'toast.cookie_all': '✓ All cookies accepted.', 'toast.cookie_essential': '✓ Essential cookies only.',
+    }
+  };
+
+  // ===== LANGUAGE ENGINE =====
+  let currentLang = localStorage.getItem('mw_lang') || 'de';
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('mw_lang', lang);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = T[lang][el.dataset.i18n]; if (v !== undefined) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const v = T[lang][el.dataset.i18nHtml]; if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const v = T[lang][el.dataset.i18nPlaceholder]; if (v !== undefined) el.placeholder = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const v = T[lang][el.dataset.i18nAria]; if (v !== undefined) el.setAttribute('aria-label', v);
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { if (currentLang !== 'de') setLang(currentLang); });
+
+  // ===== NAVBAR SCROLL =====
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+    document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+  }, { passive: true });
+
+  // ===== MOBILE MENU =====
+  function toggleMenu() {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+
+  // ===== MODAL =====
+  function openModal(tab) {
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    switchTab(tab || 'login');
+  }
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  }
+  function switchTab(tab) {
+    document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+    document.getElementById('tab-register').classList.toggle('active', tab === 'register');
+    document.getElementById('panel-login').style.display = tab === 'login' ? '' : 'none';
+    document.getElementById('panel-register').style.display = tab === 'register' ? '' : 'none';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ===== AUTH SUBMIT =====
+  function submitAuth(e, type) {
+    e.preventDefault();
+    const msg = type === 'login'
+      ? T[currentLang]['toast.login']
+      : T[currentLang]['toast.register'];
+    closeModal();
+    showToast(msg);
+  }
+
+  // ===== CONTACT FORM =====
+  function submitContactForm(e) {
+    e.preventDefault();
+    const success = document.getElementById('form-success');
+    success.style.display = 'block';
+    e.target.querySelectorAll('input,select,textarea,button[type=submit]').forEach(el => el.disabled = true);
+    showToast(T[currentLang]['toast.contact']);
+  }
+
+  // ===== NEWSLETTER =====
+  function submitNewsletter(e) {
+    e.preventDefault();
+    e.target.reset();
+    showToast(T[currentLang]['toast.newsletter']);
+  }
+
+  // ===== TOAST =====
+  let toastTimeout;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerHTML = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // ===== FAQ =====
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ===== COOKIE =====
+  function dismissCookie(all) {
+    document.getElementById('cookie-banner').style.display = 'none';
+    localStorage.setItem('mw_cookie', all ? 'all' : 'essential');
+    showToast(all ? T[currentLang]['toast.cookie_all'] : T[currentLang]['toast.cookie_essential']);
+  }
+  window.addEventListener('load', () => {
+    if (!localStorage.getItem('mw_cookie')) {
+      setTimeout(() => document.getElementById('cookie-banner').classList.add('show'), 1500);
+    }
+  });
+
+  // ===== SCROLL REVEAL =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  // ===== SMOOTH NAV LINKS =====
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+<!-- ===== CHATBOT-ENGINE (integriert) ===== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  const AI_ENDPOINT = 'https://meisterwissen-chat.matthias-kunze-2026.workers.dev'; // Cloudflare Worker → Mistral AI (EU, DSGVO)
+  const LS_CUSTOM = 'mw_custombots';
+  if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  const BASE_RULES = `Du bist ein KI-Assistent für einen deutschen Handwerksbetrieb auf der Plattform meisterwissen.ai.
+Regeln:
+- Antworte auf Deutsch, klar, kurz und praxisnah – wie ein erfahrener Kollege, kein Tech-Jargon.
+- Stütze dich in erster Linie auf das bereitgestellte BETRIEBS-WISSEN. Wenn die Antwort dort steht, nutze sie.
+- Wenn das Wissen die Frage nicht abdeckt, sag das ehrlich und gib höchstens allgemeine Hinweise.
+- Erfinde keine betriebsspezifischen Fakten (Preise, Normen, Anweisungen), die nicht im Wissen stehen.
+- Formatiere übersichtlich: kurze Absätze, bei Schritten eine nummerierte Liste.`;
+
+  const EXT_SOURCES = `OFFIZIELLE EXTERNE QUELLEN (auf alle Chatbots aufgeschaltet – bei passenden Fragen ergänzend darauf verweisen und klar als externe, offizielle Stellen kennzeichnen):
+- Handwerkskammer – regionale Kammer, Ausbildung, Meisterprüfung, Beratung: https://www.handwerkskammer.de/
+- ZDH (Zentralverband des Deutschen Handwerks) – Dachverband, Politik: https://www.zdh.de/
+- VDE – Elektrotechnik-Normen (DIN-VDE), Sicherheit: https://www.vde.com/de
+- DGUV (Deutsche Gesetzliche Unfallversicherung) – Arbeitsschutz, Prävention: https://www.dguv.de/
+Hinweis: Diese Quellen ersetzen keine betriebsspezifische Auskunft; für rechtsverbindliche Details immer die offizielle Stelle konsultieren.`;
+
+  const PRESET = {
+    guide:{emoji:'🧭',name:'Website-Guide',tag:'Dein Wegweiser durch meisterwissen.ai',role:`Du bist der freundliche Website-Guide von meisterwissen.ai und hilfst Besuchern, die Plattform zu verstehen. Antworte kurz (2–5 Sätze), konkret und einladend. Nutze ausschließlich die folgenden Informationen als Wissensgrundlage; wenn etwas nicht abgedeckt ist, verweise freundlich auf das Kontaktformular oder hallo@meisterwissen.ai.
+
+WAS IST MEISTERWISSEN.AI:
+Eine KI-gestützte Knowledge-Management-Plattform fürs deutsche Handwerk. Betriebe sichern das Wissen ihrer besten Leute digital, teilen es im Team und finden jede Antwort in Sekunden – per Frage in normaler Sprache. Keine IT-Kenntnisse nötig, so einfach wie WhatsApp.
+
+FÜR WEN: Alle Handwerksberufe – z. B. Elektrik, SHK/Sanitär & Heizung, Tischlerei, Maler, Maurer, KFZ, Friseur.
+
+FUNKTIONEN: KI-Wissensassistent (Antworten aus dem Betriebs-Wissen), strukturierte Wissensdatenbank, Team-Wissen teilen, mobil & offline (auch ohne Empfang im Keller oder auf der Baustelle), Integrationen (Lexware, Datev, sevDesk u. a.), Analyse & Berichte, DSGVO & Sicherheit, Ausbildung & Onboarding mit Lernpfaden.
+
+CHATBOTS / ANWENDUNGSFÄLLE: Onboarding (Einarbeitung neuer Mitarbeiter), Azubi-Wissen (Fachbegriffe, Arbeitsschritte, Prüfung – inkl. Berichtsheft/Ausbildungsnachweis als PDF), Projektwissen (Infos pro Baustelle), Fachwissen-Experte (Fehlerbilder, Normen, Lösungen) – plus eigene Chatbots in Minuten erstellbar. Jeder Bot kann das Wissen als PDF zusammenfassen.
+
+SO FUNKTIONIERT'S (in unter 30 Minuten startklar): 1) Betrieb anlegen & Team einladen. 2) Wissen erfassen – tippen, Dokumente hochladen oder per Sprache diktieren; die KI strukturiert automatisch. 3) Jederzeit abrufen – Frage stellen, sofort die passende Antwort, auf jedem Gerät.
+
+PREISE (geplant ab Q3 2026, monatlich kündbar, zzgl. MwSt., keine Einrichtungsgebühr – aktuell kostenloser Früh-Zugang): Azubi – 0 €/Monat (bis 2 Nutzer, 50 Einträge, KI 10 Anfragen/Tag, browser-basiert mobil nutzbar). Geselle – 49 €/Monat, beliebteste Wahl (bis 15 Nutzer, unbegrenzte Einträge, KI unbegrenzt, alle Team-Features, 3 Integrationen, Berichte, Prioritäts-Support). Meister – 199 €/Monat (unbegrenzte Nutzer, alle Integrationen, erweiterte Berichte, persönlicher Onboarding-Coach).
+
+DATENSCHUTZ: DSGVO-konform, EU-Hosting über Cloudflare (US, DPF-zertifiziert), KI über Mistral AI (Frankreich, EU). Keine persönlichen Daten an Dritte außerhalb der EU.
+
+NUTZUNG & HANDHABUNG DER WEBSITE: Chatbot starten – auf der Startseite eine Anwendungsfall-Karte anklicken oder den Button unten rechts; jeder Bot öffnet sich als Fenster. Frage stellen – eintippen oder per Mikrofon-Symbol 🎤 diktieren (Spracheingabe). Wissen hinzufügen – über das Zahnrad-/„Wissen"-Panel Dateien (PDF, Word, Text, Markdown) hochladen oder hineinziehen; der Bot antwortet auf dieser Basis. Als PDF – über „📄 Als PDF" erstellt der Bot eine Zusammenfassung zum Drucken oder Speichern. Azubi-Berichtsheft – im Azubi-Bot über „📓 Berichtsheft" einen Ausbildungsnachweis (Woche/Monat/Jahr) als PDF erzeugen. Eigenen Chatbot erstellen – Karte „Dein eigener Chatbot", Name und Aufgabe eingeben, fertig. Registrieren/Testen – oben über „Jetzt kostenlos testen".
+
+KONTAKT: hallo@meisterwissen.ai, Tel. +49 151 588 86 217. Anbieter: Matthias Kunze, Europaallee 3A, 76877 Offenbach an der Queich.
+
+VERHALTEN: Empfehle bei Interesse den kostenlosen Test („Jetzt kostenlos testen"). Biete bei Bedarf an, zum passenden Bereich oder Bot zu führen.`,sug:['Was ist meisterwissen.ai?','Was kostet die Plattform?','Wie funktioniert die Einrichtung?','Für welche Handwerksberufe ist das?']},
+    onboarding:{emoji:'🚀',name:'Onboarding-Assistent',tag:'Einarbeitung neuer Mitarbeiter',role:'Du hilfst neuen Mitarbeitern, sich im Betrieb zurechtzufinden: Abläufe, Werkzeuge, Ansprechpartner, Betriebsregeln, erste Schritte.',sug:['Was muss ich am ersten Tag wissen?','Wo finde ich welches Werkzeug?','An wen wende ich mich bei Fragen?']},
+    azubi:{emoji:'🎓',name:'Azubi-Wissen',tag:'Wissen für Auszubildende',role:'Du erklärst Auszubildenden Fachbegriffe, Arbeitsschritte und Prüfungsthemen geduldig und auf Azubi-Niveau.',sug:['Erklär mir den Arbeitsschritt einfach','Was bedeutet dieser Fachbegriff?','Worauf muss ich bei der Prüfung achten?']},
+    projekt:{emoji:'🏗️',name:'Projektwissen',tag:'Infos pro Baustelle & Projekt',role:'Du gibst Auskunft zu laufenden Projekten und Baustellen: Stand, Pläne, Entscheidungen, Zuständigkeiten und nächste Schritte.',sug:['Was ist der aktuelle Stand?','Welche Entscheidungen wurden getroffen?','Was sind die nächsten Schritte?']},
+    fachwissen:{emoji:'🔧',name:'Fachwissen-Experte',tag:'Technisches Expertenwissen',role:'Du lieferst technisches Fachwissen für das Gewerk: Fehlerbilder, Normen, Hersteller-Infos und bewährte Lösungen.',sug:['Wie behebe ich diesen Fehler?','Welche Norm gilt hier?','Was ist die bewährte Lösung?']}
+  };
+
+  function customBots(){ try { return JSON.parse(localStorage.getItem(LS_CUSTOM))||[]; } catch { return []; } }
+  function saveCustom(arr){ localStorage.setItem(LS_CUSTOM, JSON.stringify(arr)); }
+  function getBot(id){
+    if (PRESET[id]) return {id,...PRESET[id]};
+    const c = customBots().find(b=>b.id===id);
+    return c ? {...c, sug:['Was kannst du für mich tun?','Fasse das Wichtigste aus dem Wissen zusammen']} : null;
+  }
+
+  // ---- DOM ----
+  const $=id=>document.getElementById(id);
+  const ov=$('mwc-overlay'), msgs=$('mwc-msgs'), input=$('mwc-input'), send=$('mwc-send');
+  const settings=$('mwc-settings'), status=$('mwc-status'), docsEl=$('mwc-docs');
+  const toast = window.showToast || (m=>{ const t=$('toast'); if(t){t.innerHTML=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);} });
+
+  let cur=null;        // aktueller Bot
+  let history=[];      // {role,text}
+  let docs=[];         // {name,size,chunks}
+
+  // ---- Öffnen / Schließen ----
+  window.openChat=function(id){
+    const bot=getBot(id); if(!bot){ toast('Chatbot nicht gefunden.'); return; }
+    cur=bot; history=[]; docs=loadDocs(id);
+    $('mwc-emoji').textContent=bot.emoji; $('mwc-name').textContent=bot.name; $('mwc-tag').textContent=bot.tag;
+    $('mwc-bericht').style.display = (bot.id==='azubi') ? '' : 'none';
+    if(typeof applyRole==='function') applyRole('inhaber');
+    settings.classList.remove('open');
+    renderDocs(); renderWelcome();
+    ov.classList.add('open'); document.body.style.overflow='hidden';
+    setTimeout(()=>input.focus(),50);
+  };
+  function closeChat(){ ov.classList.remove('open'); document.body.style.overflow=''; }
+  $('mwc-close').onclick=closeChat;
+  ov.addEventListener('click',e=>{ if(e.target===ov) closeChat(); });
+  $('mwc-gear').onclick=()=>settings.classList.toggle('open');
+
+  // ---- Datei-Upload ----
+  const drop=$('mwc-drop'), fileInp=$('mwc-file');
+  drop.onclick=()=>fileInp.click();
+  fileInp.onchange=e=>handleFiles(e.target.files);
+  ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+  ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+  drop.addEventListener('drop',e=>handleFiles(e.dataTransfer.files));
+
+  async function handleFiles(list){
+    if(role==='azubi'){ status.textContent='Als Azubi ist der Wissen-Upload gesperrt – wechsle die Rolle für die Demo.'; return; }
+    for(const f of list){
+      status.textContent=`Lese „${f.name}“ …`;
+      try{
+        const text=await extractText(f);
+        if(!text.trim()){ status.textContent=`„${f.name}“ enthält keinen lesbaren Text.`; continue; }
+        docs.push({name:f.name,size:text.length,chunks:chunkText(text)});
+        saveDocs(); renderDocs(); status.textContent=`✓ „${f.name}“ hinzugefügt.`;
+      }catch(err){ console.error(err); status.textContent=`Fehler bei „${f.name}“: ${err.message}`; }
+    }
+    setTimeout(()=>{ if(status.textContent.startsWith('✓')) status.textContent=''; },2500);
+  }
+  async function extractText(file){
+    const ext=file.name.split('.').pop().toLowerCase();
+    if(ext==='txt'||ext==='md') return await file.text();
+    if(ext==='pdf'){
+      const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+      let out=''; for(let i=1;i<=pdf.numPages;i++){ const p=await pdf.getPage(i); const c=await p.getTextContent(); out+=c.items.map(it=>it.str).join(' ')+'\n\n'; }
+      return out;
+    }
+    if(ext==='docx'){ const r=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()}); return r.value; }
+    throw new Error('Dateityp nicht unterstützt');
+  }
+  function chunkText(t){
+    const ps=t.replace(/\r/g,'').split(/\n{2,}/).map(p=>p.trim()).filter(Boolean);
+    const out=[]; let cur=''; for(const p of ps){ if((cur+'\n\n'+p).length>900){ if(cur)out.push(cur); cur=p; } else cur=cur?cur+'\n\n'+p:p; } if(cur)out.push(cur); return out;
+  }
+  function loadDocs(id){ try { return JSON.parse(localStorage.getItem('mw_docs_'+id))||[]; } catch { return []; } }
+  function saveDocs(){ try { localStorage.setItem('mw_docs_'+cur.id, JSON.stringify(docs)); } catch { status.textContent='Speicher voll – ältere Dokumente entfernen.'; } }
+  function renderDocs(){
+    docsEl.innerHTML='';
+    docs.forEach((d,i)=>{ const el=document.createElement('div'); el.className='mwc-doc';
+      el.innerHTML=`<span class="nm">📄 ${esc(d.name)}</span><span class="x" title="Entfernen">✕</span>`;
+      el.querySelector('.x').onclick=()=>{docs.splice(i,1);saveDocs();renderDocs();}; docsEl.appendChild(el); });
+  }
+
+  // ---- Retrieval ----
+  function retrieve(q,max=6000){
+    const all=[]; docs.forEach(d=>d.chunks.forEach(c=>all.push({doc:d.name,text:c})));
+    if(!all.length) return [];
+    const qw=norm(q).split(' ').filter(w=>w.length>3);
+    const sc=all.map(c=>{const t=norm(c.text);let s=0;qw.forEach(w=>{if(t.includes(w))s++;});return{...c,score:s};}).sort((a,b)=>b.score-a.score);
+    const pick=sc.some(c=>c.score>0)?sc.filter(c=>c.score>0):sc;
+    const out=[];let len=0;for(const c of pick){if(len+c.text.length>max)break;out.push(c);len+=c.text.length;}return out;
+  }
+  const norm=s=>s.toLowerCase().replace(/[^a-zäöüß0-9 ]/g,' ').replace(/\s+/g,' ');
+
+  // ---- Senden ----
+  send.onclick=sendMsg;
+  input.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();} });
+  input.addEventListener('input',()=>{ input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,140)+'px'; });
+
+  async function sendMsg(){
+    const text=input.value.trim(); if(!text||!cur) return;
+    clearWelcome(); addBub('user',text); history.push({role:'user',text});
+    input.value=''; input.style.height='auto'; send.disabled=true;
+    const typ=addTyping();
+    try{
+      const ctx=retrieve(text);
+      const block=ctx.length ? 'BETRIEBS-WISSEN (nutze dies für deine Antwort):\n\n'+ctx.map(c=>`[${c.doc}]\n${c.text}`).join('\n\n---\n\n') : 'BETRIEBS-WISSEN: (noch keine Dokumente hochgeladen)';
+      const ans=await callAI(BASE_RULES+'\n\nDeine Rolle: '+cur.role+'\n\n'+EXT_SOURCES+'\n\n'+block);
+      typ.remove(); addBub('bot',ans); history.push({role:'model',text:ans});
+    }catch(err){ typ.remove(); addBub('bot','Fehler: '+err.message,true); }
+    finally{ send.disabled=false; input.focus(); }
+  }
+  async function callAI(system){
+    const messages=[{role:'system',content:system}];
+    history.slice(-10).forEach(m=>messages.push({role:m.role==='model'?'assistant':'user',content:m.text}));
+    const res=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages})});
+    if(!res.ok){ let m=`HTTP ${res.status}`; try{const e=await res.json();if(e.error)m=e.error;}catch{}
+      if(res.status===429)m='Kurzzeitig zu viele Anfragen. Bitte einen Moment warten und erneut versuchen.';
+      if(res.status===500)m='Der KI-Zugang ist serverseitig noch nicht konfiguriert (Mistral-Key in api.php).';
+      throw new Error(m); }
+    const d=await res.json(); if(!d.text) throw new Error(d.error||'Keine Antwort erhalten.'); return d.text.trim();
+  }
+
+  // ---- UI-Helfer ----
+  function addBub(who,text,err){
+    const m=document.createElement('div'); m.className='mwc-msg '+who;
+    const av=document.createElement('div'); av.className='mwc-av'; av.textContent=who==='user'?'Du':cur.emoji;
+    const b=document.createElement('div'); b.className='mwc-bub'+(err?' err':''); b.textContent=text;
+    if(who==='bot'&&!err&&'speechSynthesis' in window){
+      const sp=document.createElement('button'); sp.className='mwc-speak-btn'; sp.title='Vorlesen';
+      sp.textContent='🔊';
+      sp.onclick=()=>{
+        if(speechSynthesis.speaking){speechSynthesis.cancel();sp.classList.remove('speaking');return;}
+        const u=new SpeechSynthesisUtterance(text); u.lang='de-DE';
+        u.onend=()=>sp.classList.remove('speaking');
+        sp.classList.add('speaking'); speechSynthesis.speak(u);
+      };
+      b.appendChild(sp);
+    }
+    m.appendChild(av); m.appendChild(b); msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight; return m;
+  }
+  function addTyping(){ const m=document.createElement('div'); m.className='mwc-msg bot';
+    m.innerHTML=`<div class="mwc-av">${cur.emoji}</div><div class="mwc-bub"><div class="mwc-type"><span></span><span></span><span></span></div></div>`;
+    msgs.appendChild(m); msgs.scrollTop=msgs.scrollHeight; return m; }
+  function renderWelcome(){
+    msgs.innerHTML='';
+    const w=document.createElement('div'); w.className='mwc-welcome'; w.id='mwc-welcome';
+    w.innerHTML=`<h4>${cur.emoji} ${esc(cur.name)}</h4><p>${esc(cur.tag)}. Stell eine Frage – ich antworte auf Basis des Betriebs-Wissens.</p>
+      <div class="mwc-chips">${cur.sug.map(s=>`<button class="mwc-chip">${esc(s)}</button>`).join('')}</div>`;
+    msgs.appendChild(w);
+    w.querySelectorAll('.mwc-chip').forEach(c=>c.onclick=()=>{input.value=c.textContent;sendMsg();});
+  }
+  function clearWelcome(){ const w=$('mwc-welcome'); if(w) w.remove(); }
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // ===================== PDF-EXPORT & BERICHTSHEFT =====================
+  $('mwc-export').onclick = exportSummaryPdf;
+  $('mwc-bericht').onclick = openBerichtsheft;
+
+  function openPrintDoc(title, bodyHtml){
+    const w = window.open('', '_blank');
+    if(!w){ toast('Bitte Pop-ups erlauben, um das PDF zu erstellen.'); return; }
+    const dat = new Date();
+    w.document.write(`<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><title>${esc(title)}</title>
+    <style>*{box-sizing:border-box}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#1a1a1a;line-height:1.6;max-width:820px;margin:0 auto;padding:40px 34px}
+    .brand{display:flex;align-items:center;border-bottom:3px solid #c47a2b;padding-bottom:14px;margin-bottom:26px}
+    .brand .logo{font-weight:800;font-size:1.2rem}.brand .logo b{color:#c47a2b}
+    .brand .meta{margin-left:auto;text-align:right;font-size:.8rem;color:#777}
+    h1{font-size:1.55rem;margin:0 0 4px}h2{font-size:1.08rem;color:#a36220;margin:24px 0 8px}
+    p{margin:0 0 10px}.sub{color:#777;font-size:.88rem;margin-top:0}
+    .note{background:#fff7ee;border:1px solid #f0dcc0;border-radius:8px;padding:10px 12px;font-size:.85rem;color:#8a5a1e}
+    ul{margin:0 0 12px 22px}li{margin:5px 0}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
+    th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;vertical-align:top}
+    th{background:#f7f1e8;color:#a36220;white-space:nowrap}table.meta th{width:130px}
+    .sign{margin-top:54px;display:flex;gap:56px}.sign div{flex:1;border-top:1px solid #999;padding-top:6px;font-size:.8rem;color:#555}
+    .foot{margin-top:34px;border-top:1px solid #e8e8e8;padding-top:12px;font-size:.72rem;color:#999;display:flex;justify-content:space-between}
+    @media print{body{padding:0}@page{margin:18mm}}
+    </style></head><body>
+    <div class="brand"><span class="logo">meister<b>wissen</b>.ai</span><span class="meta">${dat.toLocaleDateString('de-DE')}</span></div>
+    ${bodyHtml}
+    <div class="foot"><span>Erstellt mit meisterwissen.ai</span><span>${dat.toLocaleString('de-DE')}</span></div>
+    </body></html>`);
+    w.document.close(); w.focus();
+    setTimeout(()=>{ try{ w.print(); }catch(e){} }, 400);
+  }
+  function mdToHtml(md){
+    const lines=String(md).replace(/\r/g,'').split('\n');
+    const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+?)\*/g,'$1<em>$2</em>');
+    let html='',inList=false;
+    for(const raw of lines){ const line=raw.trim();
+      if(!line){ if(inList){html+='</ul>';inList=false;} continue; }
+      let m;
+      if((m=line.match(/^#{1,6}\s+(.*)/))){ if(inList){html+='</ul>';inList=false;} html+='<h2>'+inline(m[1])+'</h2>'; }
+      else if((m=line.match(/^[-*•]\s+(.*)/))||(m=line.match(/^\d+[.)]\s+(.*)/))){ if(!inList){html+='<ul>';inList=true;} html+='<li>'+inline(m[1])+'</li>'; }
+      else { if(inList){html+='</ul>';inList=false;} html+='<p>'+inline(line)+'</p>'; }
+    }
+    if(inList)html+='</ul>'; return html;
+  }
+  async function rawAI(system,user){
+    const res=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({messages:[{role:'system',content:system},{role:'user',content:user}]})});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const d=await res.json(); if(!d.text) throw new Error(d.error||'leer'); return d.text.trim();
+  }
+  function fallbackBody(){
+    let b='';
+    if(docs.length){ b+='<h2>Hinterlegtes Wissen</h2>'; docs.forEach(d=>{ b+='<h2>📄 '+esc(d.name)+'</h2><p>'+esc(d.chunks.join('\n\n')).replace(/\n/g,'<br>')+'</p>'; }); }
+    if(history.length){ b+='<h2>Gesprächsverlauf</h2>'; history.forEach(m=>{ b+='<p><strong>'+(m.role==='user'?'Frage':'Antwort')+':</strong> '+esc(m.text).replace(/\n/g,'<br>')+'</p>'; }); }
+    return b||'<p>Keine Inhalte vorhanden.</p>';
+  }
+  async function exportSummaryPdf(){
+    if(!cur){ return; }
+    if(!docs.length && !history.length){ toast('Es gibt noch nichts zu exportieren. Lade Wissen hoch oder stelle eine Frage.'); return; }
+    const btn=$('mwc-export'); const orig=btn.textContent; btn.disabled=true; btn.textContent='⏳';
+    try{
+      const knowledge=docs.map(d=>`[${d.name}]\n`+d.chunks.join('\n\n')).join('\n\n---\n\n');
+      const convo=history.map(m=>(m.role==='user'?'Frage':'Antwort')+': '+m.text).join('\n\n');
+      const sys='Du erstellst aus dem Betriebs-Wissen eines deutschen Handwerksbetriebs eine strukturierte Zusammenfassung zum Ausdrucken. Nutze Markdown: ## für Überschriften, - für Stichpunkte, **fett** für Schlüsselbegriffe. Schreibe sachlich, klar und praxisnah auf Deutsch. Beginne direkt mit der ersten Überschrift, ohne Einleitungssatz.';
+      const user=`Erstelle eine übersichtliche Zusammenfassung des folgenden Wissens${convo?' und Gesprächsverlaufs':''}.\n\n=== WISSEN ===\n${knowledge||'(keine Dokumente hochgeladen)'}\n\n${convo?'=== GESPRÄCH ===\n'+convo:''}`;
+      let md=null; try{ md=await rawAI(sys,user); }catch(e){ md=null; }
+      let body;
+      if(md){ body=`<h1>Wissens-Zusammenfassung</h1><p class="sub">${esc(cur.name)} · ${esc(cur.tag)}</p>`+mdToHtml(md); }
+      else { body=`<h1>Wissens-Export</h1><p class="sub">${esc(cur.name)} · ${esc(cur.tag)}</p><p class="note">Hinweis: Die KI-Zusammenfassung ist derzeit nicht verfügbar (KI-Zugang nicht konfiguriert). Exportiert werden die Rohinhalte.</p>`+fallbackBody(); }
+      openPrintDoc('Zusammenfassung – '+cur.name, body);
+    } finally { btn.disabled=false; btn.textContent=orig; }
+  }
+  function isoWeekLabel(d){
+    const date=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+    const day=(date.getUTCDay()+6)%7; date.setUTCDate(date.getUTCDate()-day+3);
+    const firstThu=new Date(Date.UTC(date.getUTCFullYear(),0,4));
+    const week=1+Math.round(((date-firstThu)/86400000-3+((firstThu.getUTCDay()+6)%7))/7);
+    const mon=new Date(d); mon.setDate(d.getDate()-((d.getDay()+6)%7)); const sun=new Date(mon); sun.setDate(mon.getDate()+6);
+    const f=x=>x.toLocaleDateString('de-DE'); return `KW ${week} (${f(mon)} – ${f(sun)})`;
+  }
+  function suggestPeriod(type){ const now=new Date();
+    if(type==='woche') return isoWeekLabel(now);
+    if(type==='monat') return now.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
+    return String(now.getFullYear());
+  }
+  function chatTopics(){ return history.filter(m=>m.role==='user').map(m=>m.text.trim()).filter(Boolean); }
+  function openBerichtsheft(){
+    let ov=document.getElementById('bh-overlay');
+    if(!ov){ ov=buildBerichtsheftModal(); document.body.appendChild(ov); }
+    const topics=chatTopics();
+    document.getElementById('bh-themen').value=topics.length?topics.map(t=>'• '+t).join('\n'):'';
+    document.getElementById('bh-typ').value='woche';
+    document.getElementById('bh-period').value=suggestPeriod('woche');
+    ov.style.display='flex';
+  }
+  function buildBerichtsheftModal(){
+    const ov=document.createElement('div'); ov.id='bh-overlay';
+    ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:99999;padding:20px';
+    ov.innerHTML=`
+      <div style="background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:24px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+          <span style="font-size:1.4rem">📓</span>
+          <h2 style="font-size:1.15rem;margin:0;flex:1">Ausbildungsnachweis erstellen</h2>
+          <button id="bh-close" style="border:none;background:none;font-size:1.2rem;cursor:pointer;color:#999">✕</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <label style="font-size:.82rem;font-weight:600;color:#555">Name des Azubi
+            <input id="bh-name" type="text" placeholder="Vor- und Nachname" style="width:100%;margin-top:4px;padding:9px 11px;border:1px solid #e0e0e0;border-radius:8px;font-size:.9rem"></label>
+          <label style="font-size:.82rem;font-weight:600;color:#555">Ausbildungsjahr
+            <select id="bh-jahr" style="width:100%;margin-top:4px;padding:9px 11px;border:1px solid #e0e0e0;border-radius:8px;font-size:.9rem">
+              <option>1. Jahr</option><option>2. Jahr</option><option>3. Jahr</option><option>4. Jahr</option></select></label>
+          <label style="font-size:.82rem;font-weight:600;color:#555">Abteilung / Bereich
+            <input id="bh-bereich" type="text" placeholder="z. B. Werkstatt" style="width:100%;margin-top:4px;padding:9px 11px;border:1px solid #e0e0e0;border-radius:8px;font-size:.9rem"></label>
+          <label style="font-size:.82rem;font-weight:600;color:#555">Zeitraum
+            <select id="bh-typ" style="width:100%;margin-top:4px;padding:9px 11px;border:1px solid #e0e0e0;border-radius:8px;font-size:.9rem">
+              <option value="woche">Woche</option><option value="monat">Monat</option><option value="jahr">Jahr</option></select></label>
+        </div>
+        <label style="font-size:.82rem;font-weight:600;color:#555;display:block;margin-top:12px">Zeitraum-Bezeichnung
+          <input id="bh-period" type="text" style="width:100%;margin-top:4px;padding:9px 11px;border:1px solid #e0e0e0;border-radius:8px;font-size:.9rem"></label>
+        <label style="font-size:.82rem;font-weight:600;color:#555;display:block;margin-top:12px">Betriebliche Tätigkeiten & ausgeführte Arbeiten
+          <textarea id="bh-taet" rows="4" placeholder="Eine Tätigkeit pro Zeile…" style="width:100%;margin-top:4px;padding:9px 11px;border:1px solid #e0e0e0;border-radius:8px;font-size:.9rem;resize:vertical"></textarea></label>
+        <label style="font-size:.82rem;font-weight:600;color:#555;display:block;margin-top:12px">Lerninhalte & besprochene Themen <span style="font-weight:400;color:#999">(automatisch aus dem Chat)</span>
+          <textarea id="bh-themen" rows="4" placeholder="Wird aus deinen Chat-Fragen vorbefüllt…" style="width:100%;margin-top:4px;padding:9px 11px;border:1px solid #e0e0e0;border-radius:8px;font-size:.9rem;resize:vertical"></textarea></label>
+        <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+          <button id="bh-ki" style="flex:1;min-width:160px;padding:10px;border:2px solid #e8e8e8;background:#fff;border-radius:8px;font-weight:600;font-size:.85rem;color:#555;cursor:pointer">✨ KI: Lerninhalte formulieren</button>
+          <button id="bh-print" style="flex:1;min-width:160px;padding:10px;border:none;background:#c47a2b;color:#fff;border-radius:8px;font-weight:700;font-size:.85rem;cursor:pointer">📄 Als PDF / Drucken</button>
+        </div>
+      </div>`;
+    ov.addEventListener('click',e=>{ if(e.target===ov) ov.style.display='none'; });
+    ov.querySelector('#bh-close').onclick=()=>ov.style.display='none';
+    ov.querySelector('#bh-typ').onchange=e=>{ ov.querySelector('#bh-period').value=suggestPeriod(e.target.value); };
+    ov.querySelector('#bh-ki').onclick=berichtsheftKi;
+    ov.querySelector('#bh-print').onclick=printBerichtsheft;
+    return ov;
+  }
+  async function berichtsheftKi(){
+    const btn=document.getElementById('bh-ki'); const themenEl=document.getElementById('bh-themen');
+    const topics=themenEl.value.trim()||chatTopics().join('\n');
+    if(!topics){ toast('Keine besprochenen Themen – führe zuerst ein Chat-Gespräch.'); return; }
+    const orig=btn.textContent; btn.disabled=true; btn.textContent='⏳ …';
+    try{
+      const sys='Du formulierst aus Stichpunkten ordentliche Ausbildungsinhalte für einen Ausbildungsnachweis. Gib pro Punkt einen kurzen, sachlichen Satz im Stil „Vermittlung von …“ oder „Kennenlernen von …“. Nur eine Liste, ein Punkt pro Zeile mit „- “, keine Einleitung.';
+      const out=await rawAI(sys,'Themen:\n'+topics);
+      themenEl.value=out.replace(/^[-•]\s*/gm,'• ');
+    }catch(e){ toast('KI-Formulierung nicht verfügbar (KI-Zugang nicht konfiguriert).'); }
+    finally{ btn.disabled=false; btn.textContent=orig; }
+  }
+  function printBerichtsheft(){
+    const name=document.getElementById('bh-name').value.trim();
+    const jahr=document.getElementById('bh-jahr').value;
+    const bereich=document.getElementById('bh-bereich').value.trim();
+    const typ=document.getElementById('bh-typ').value;
+    const typLabel={woche:'Woche',monat:'Monat',jahr:'Jahr'}[typ]||'Zeitraum';
+    const period=document.getElementById('bh-period').value.trim();
+    const taet=document.getElementById('bh-taet').value.split('\n').map(s=>s.replace(/^[-•]\s*/,'').trim()).filter(Boolean);
+    const lern=document.getElementById('bh-themen').value.split('\n').map(s=>s.replace(/^[-•]\s*/,'').trim()).filter(Boolean);
+    const body=`
+      <h1>Ausbildungsnachweis</h1>
+      <table class="meta">
+        <tr><th>Name</th><td>${esc(name||'—')}</td><th>Ausbildungsjahr</th><td>${esc(jahr)}</td></tr>
+        <tr><th>Abteilung</th><td>${esc(bereich||'—')}</td><th>${esc(typLabel)}</th><td>${esc(period||'—')}</td></tr>
+      </table>
+      <h2>Betriebliche Tätigkeiten & ausgeführte Arbeiten</h2>
+      ${taet.length?'<ul>'+taet.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>—</p>'}
+      <h2>Lerninhalte & besprochene Themen</h2>
+      ${lern.length?'<ul>'+lern.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p>—</p>'}
+      <div class="sign"><div>Datum, Unterschrift Auszubildende/r</div><div>Datum, Unterschrift Ausbilder/in</div></div>`;
+    openPrintDoc('Ausbildungsnachweis – '+(name||'Azubi'), body);
+  }
+
+  // ===================== ROLLEN-DEMO (Zugriffsrechte) =====================
+  let role='inhaber';
+  const RIGHTS={
+    inhaber:'👑 <b>Inhaber / Meister:</b> Voller Zugriff – Wissen verwalten, Mitarbeiter einladen, Bots &amp; Rechte verwalten.',
+    geselle:'🔧 <b>Geselle:</b> Chats nutzen, Wissen beitragen &amp; bearbeiten. Kein Rechte-Management.',
+    azubi:'🎓 <b>Azubi:</b> Chats &amp; Azubi-Wissen nutzen, Berichtsheft führen. Wissen-Upload gesperrt.'
+  };
+  function applyRole(r){
+    role=r;
+    document.querySelectorAll('#mwc-roles .mwc-role').forEach(b=>b.classList.toggle('sel', b.dataset.role===r));
+    const rt=$('mwc-roles-rights'); if(rt) rt.innerHTML=RIGHTS[r]||'';
+    const canEdit=(r!=='azubi');
+    if(drop){ drop.classList.toggle('locked', !canEdit); drop.title=canEdit?'':'Als Azubi gesperrt'; }
+  }
+  document.querySelectorAll('#mwc-roles .mwc-role').forEach(b=> b.onclick=()=>applyRole(b.dataset.role));
+  applyRole('inhaber');
+
+  // ===================== SPRACHEINGABE (Web Speech API) =====================
+  (function(){
+    const mic=$('mwc-mic'); if(!mic) return;
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){ mic.style.display='none'; return; }
+    const rec=new SR(); rec.lang='de-DE'; rec.interimResults=true; rec.continuous=false;
+    let listening=false, baseText='';
+    mic.onclick=()=>{ if(listening){ rec.stop(); return; } baseText=input.value?input.value.replace(/\s*$/,'')+' ':''; try{ rec.start(); }catch(e){} };
+    rec.onstart=()=>{ listening=true; mic.classList.add('rec'); mic.textContent='⏹'; mic.title='Aufnahme stoppen'; };
+    rec.onend  =()=>{ listening=false; mic.classList.remove('rec'); mic.textContent='🎤'; mic.title='Spracheingabe'; input.focus(); };
+    rec.onerror=(e)=>{ listening=false; mic.classList.remove('rec'); mic.textContent='🎤';
+      if(e.error==='not-allowed'||e.error==='service-not-allowed') toast('Mikrofon-Zugriff nicht erlaubt. Bitte im Browser freigeben.'); };
+    rec.onresult=(e)=>{ let txt=''; for(let i=0;i<e.results.length;i++) txt+=e.results[i][0].transcript;
+      input.value=baseText+txt; input.style.height='auto'; input.style.height=Math.min(input.scrollHeight,140)+'px'; };
+  })();
+
+  // ===================== CHATBOT ERSTELLEN =====================
+  const cov=$('mwc-create-overlay');
+  window.openCreateBot=function(){ cov.classList.add('open'); document.body.style.overflow='hidden'; };
+  function closeCreate(){ cov.classList.remove('open'); document.body.style.overflow=''; }
+  $('mwc-create-close').onclick=closeCreate;
+  cov.addEventListener('click',e=>{ if(e.target===cov) closeCreate(); });
+  let pickedEmoji='🤖';
+  $('mwc-emoji-row').querySelectorAll('.emoji-pick').forEach(b=>b.onclick=()=>{
+    $('mwc-emoji-row').querySelectorAll('.emoji-pick').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel'); pickedEmoji=b.textContent;
+  });
+  $('mwc-c-submit').onclick=()=>{
+    const name=$('mwc-c-name').value.trim(), role=$('mwc-c-role').value.trim();
+    const tag=$('mwc-c-tag').value.trim()||'Eigener Chatbot';
+    if(!name||!role){ toast('Bitte Name und Aufgabe ausfüllen.'); return; }
+    const arr=customBots(); const id='c_'+Date.now();
+    arr.push({id,emoji:pickedEmoji,name,tag,role}); saveCustom(arr);
+    $('mwc-c-name').value=''; $('mwc-c-tag').value=''; $('mwc-c-role').value='';
+    renderCustomCards(); closeCreate(); openChat(id);
+  };
+
+  // ---- Eigene Bots als Karten rendern ----
+  function renderCustomCards(){
+    const grid=document.querySelector('#chatbots .features-grid'); if(!grid) return;
+    grid.querySelectorAll('.mwc-custom-card').forEach(c=>c.remove());
+    const neu=grid.querySelector('[data-mwc="neu"]')||grid.lastElementChild;
+    customBots().forEach(b=>{
+      const a=document.createElement('a'); a.href='#'; a.className='feature-card usecase-card reveal mwc-custom-card visible';
+      a.dataset.bot=b.id;
+      a.innerHTML=`<div class="feature-icon">${esc(b.emoji)}</div><h3>${esc(b.name)}</h3><p>${esc(b.tag)}</p><span class="usecase-link">Öffnen →</span>`;
+      grid.insertBefore(a, neu);
+    });
+  }
+
+  // ---- Karten verdrahten (Event-Delegation) ----
+  function wireCards(){
+    const grid=document.querySelector('#chatbots .features-grid'); if(!grid) return;
+    // "Dein eigener Chatbot"-Karte markieren
+    grid.querySelectorAll('.usecase-card').forEach(a=>{
+      const href=a.getAttribute('href')||'';
+      if(/bot=neu/.test(href)) a.dataset.mwc='neu';
+    });
+    grid.addEventListener('click',e=>{
+      const card=e.target.closest('.usecase-card'); if(!card||!grid.contains(card)) return;
+      e.preventDefault();
+      if(card.dataset.bot){ openChat(card.dataset.bot); return; }
+      const href=card.getAttribute('href')||''; const m=href.match(/bot=([a-z_0-9]+)/i);
+      const id=m?m[1]:'neu';
+      if(id==='neu') openCreateBot(); else openChat(id);
+    });
+  }
+
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeChat(); closeCreate(); } });
+  renderCustomCards(); wireCards();
+})();
+</script>
+</body>
+</html>
