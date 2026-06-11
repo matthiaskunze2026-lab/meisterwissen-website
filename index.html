@@ -2113,12 +2113,44 @@
   }
 
   // ===== CONTACT FORM =====
-  function submitContactForm(e) {
+  async function submitContactForm(e) {
     e.preventDefault();
-    const success = document.getElementById('form-success');
-    success.style.display = 'block';
-    e.target.querySelectorAll('input,select,textarea,button[type=submit]').forEach(el => el.disabled = true);
-    showToast(T[currentLang]['toast.contact']);
+    const form = e.target;
+    const btn = form.querySelector('button[type=submit]');
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = '...';
+
+    const payload = {
+      name:     form.querySelector('#cf-name').value.trim(),
+      lastname: form.querySelector('#cf-lastname') ? form.querySelector('#cf-lastname').value.trim() : '',
+      email:    form.querySelector('#cf-email').value.trim(),
+      phone:    form.querySelector('#cf-phone') ? form.querySelector('#cf-phone').value.trim() : '',
+      subject:  form.querySelector('#cf-subject') ? form.querySelector('#cf-subject').value.trim() : '',
+      message:  form.querySelector('#cf-message').value.trim(),
+    };
+
+    try {
+      const res = await fetch('https://meisterwissen-contact.matthias-kunze-2026.workers.dev', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        document.getElementById('form-success').style.display = 'block';
+        form.querySelectorAll('input,select,textarea,button[type=submit]').forEach(el => el.disabled = true);
+        showToast(T[currentLang]['toast.contact']);
+      } else {
+        showToast('❌ ' + (data.error || 'Fehler beim Senden'));
+        btn.disabled = false;
+        btn.textContent = originalText;
+      }
+    } catch (err) {
+      showToast('❌ Netzwerkfehler – bitte später erneut versuchen.');
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
   }
 
   // ===== NEWSLETTER =====
